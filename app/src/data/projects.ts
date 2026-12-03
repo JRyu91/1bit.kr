@@ -11,6 +11,8 @@ export type Project = {
   contribution: string;
   inProgress?: boolean;
   pdf?: string;
+  pptx?: string;
+  demos?: {label: string; href: string}[];
   size?: string;
   image: string;
   imageFull?: string;
@@ -34,10 +36,21 @@ const raw: Project[] = [
     category: 'team',
     tag: 'Final Project',
     title: '식품·제조업 SaaS를 위한 멀티클라우드 SI 인프라',
-    period: '2026.09.07~',
+    period: '2026.09.07~12.03',
     team: '6인',
     contribution: '35%',
-    inProgress: true,
+    achievements: ['최종 프로젝트 1위'],
+    pdf: '/projects/eclipse/slides.pdf',
+    size: '5.2MB',
+    pptx: '/projects/eclipse/slides.pptx',
+    demos: [
+      {label: 'Terraform 인프라 구축', href: '/projects/eclipse/terraform.mp4'},
+      {label: '서비스 네트워크·장애 복구', href: '/projects/eclipse/network-dr.mp4'},
+      {label: 'GitOps·Istio·오토스케일링', href: '/projects/eclipse/gitops.mp4'},
+      {label: '서비스·AI', href: '/projects/eclipse/service-ai.mp4'},
+      {label: '백엔드 API 보안·정합성', href: '/projects/eclipse/backend-api.mp4'},
+      {label: '운영 관측·비용 분석', href: '/projects/eclipse/observability.mp4'},
+    ],
     image: '/projects/final-architecture.webp',
     imageFull: '/projects/final-architecture-full.webp',
     alt: 'AWS 도쿄 EKS 주 운영·서울 DR Standby, KT Cloud 데이터 계층을 IPsec으로 연결한 멀티클라우드 아키텍처',

@@ -78,9 +78,9 @@
     "semantic_hash": ""
   },
   "game/index.html": {
-    "mtime": 1791867604.142057,
-    "seen": 1793019046.7190468,
-    "ast_hash": "2260edcb95536b910b4f4c3f82c9a649",
+    "mtime": 1796310610.541859,
+    "seen": 1796310624.430111,
+    "ast_hash": "5a44c0da67d361c1a2a1c3692f0a7887",
     "semantic_hash": ""
   },
   "index.html": {
@@ -336,57 +336,57 @@
     "semantic_hash": ""
   },
   "app/src/pages/Home.tsx": {
-    "mtime": 1794702462.8416054,
-    "seen": 1794702684.374312,
-    "ast_hash": "11e0768ca0e4367614a0ad7d1605862b",
+    "mtime": 1796310393.935742,
+    "seen": 1796310437.129604,
+    "ast_hash": "62e52fa2b7d396daca4bb69d474ecf11",
     "semantic_hash": ""
   },
   "app/src/pages/Portfolio.tsx": {
-    "mtime": 1794702616.4698958,
-    "seen": 1794702684.3743129,
-    "ast_hash": "fcf9b162c41d511755aa738a31870e84",
+    "mtime": 1796310393.935423,
+    "seen": 1796310437.129605,
+    "ast_hash": "c77f143f9d570701605e1c380da4cb66",
     "semantic_hash": ""
   },
   "app/src/pages/Profile.tsx": {
-    "mtime": 1794702535.1637602,
-    "seen": 1794702684.3743129,
-    "ast_hash": "b8b346214f9a06b94d632bb81dc2e2ae",
+    "mtime": 1796310393.935592,
+    "seen": 1796310437.1296058,
+    "ast_hash": "86c95141e881eda9731b01f8492615b7",
     "semantic_hash": ""
   },
   "app/src/themes/onebit/onebit.css.d.ts": {
-    "mtime": 1794702509.8101141,
-    "seen": 1794702684.374391,
+    "mtime": 1796310611.000297,
+    "seen": 1796310624.429479,
     "ast_hash": "bddbb1b72cd9905d7665962f143a8f11",
     "semantic_hash": ""
   },
   "app/src/themes/onebit/onebit.d.ts": {
-    "mtime": 1794702509.8104002,
-    "seen": 1794702684.374392,
+    "mtime": 1796310611.00048,
+    "seen": 1796310624.4294798,
     "ast_hash": "c7cb3977af56b4a45b17ee5230128cb4",
     "semantic_hash": ""
   },
   "app/src/themes/onebit/onebit.js": {
-    "mtime": 1794702509.8102224,
-    "seen": 1794702684.374392,
-    "ast_hash": "65766a36f6dd633f70161fdc93d45ca5",
+    "mtime": 1796310611.0004044,
+    "seen": 1796310624.429481,
+    "ast_hash": "3c9b9d2b1f257ec2eda9f50b3021c186",
     "semantic_hash": ""
   },
   "app/src/themes/onebit/onebit.variants.d.ts": {
-    "mtime": 1794702509.8105152,
-    "seen": 1794702684.374393,
+    "mtime": 1796310611.0005596,
+    "seen": 1796310624.429482,
     "ast_hash": "77bbc46fc44c74bb2b695e532b2d0ca7",
     "semantic_hash": ""
   },
   "app/src/themes/onebit/onebitTheme.doc.mjs": {
-    "mtime": 1794584966.0245366,
-    "seen": 1794614277.654328,
-    "ast_hash": "3395c3f8e134aaa7b8c90c6aedfabd3e",
+    "mtime": 1796310610.5409706,
+    "seen": 1796310624.429483,
+    "ast_hash": "6ac50d794cbc3bee11dc08c05b0ca841",
     "semantic_hash": ""
   },
   "app/src/themes/onebit/onebitTheme.ts": {
-    "mtime": 1794702440.3709295,
-    "seen": 1794702684.3744159,
-    "ast_hash": "b8314ec780db1bd3f530e6bfbb75b019",
+    "mtime": 1796310610.5407662,
+    "seen": 1796310624.4294841,
+    "ast_hash": "9e4704f4e3c441a137d9d168d515daff",
     "semantic_hash": ""
   },
   "app/tsconfig.app.json": {
@@ -504,9 +504,9 @@
     "semantic_hash": ""
   },
   "app/src/data/projects.ts": {
-    "mtime": 1794702682.1201026,
-    "seen": 1794702684.374274,
-    "ast_hash": "e6abcfa847507686b72a91279c10bd55",
+    "mtime": 1796311218.8279738,
+    "seen": 1796311219.5319989,
+    "ast_hash": "c462e5b4d780f1ce0573fcb84d70b190",
     "semantic_hash": ""
   },
   "projects/final-architecture-full.webp": {
@@ -534,9 +534,51 @@
     "semantic_hash": ""
   },
   "app/src/text.ts": {
-    "mtime": 1794702462.8243563,
-    "seen": 1794702684.3743901,
+    "mtime": 1794702693.9017484,
+    "seen": 1796309987.757042,
     "ast_hash": "c4b0d7ee21ddf22f56b9ef0531587605",
+    "semantic_hash": ""
+  },
+  "projects/eclipse/slides.pdf": {
+    "mtime": 1796311218.5271733,
+    "seen": 1796311219.533047,
+    "ast_hash": "28b574adf7343d0d8b8fadf2ed15a98a",
+    "semantic_hash": ""
+  },
+  "projects/eclipse/backend-api.mp4": {
+    "mtime": 1796310489.3065474,
+    "seen": 1796310624.430781,
+    "ast_hash": "0992f966eaff5f3a378f862ae48c79e7",
+    "semantic_hash": ""
+  },
+  "projects/eclipse/gitops.mp4": {
+    "mtime": 1796310508.0979629,
+    "seen": 1796310624.4307818,
+    "ast_hash": "44b4751dd1fe233112843f31dabaae94",
+    "semantic_hash": ""
+  },
+  "projects/eclipse/network-dr.mp4": {
+    "mtime": 1796310497.9563165,
+    "seen": 1796310624.430783,
+    "ast_hash": "1b60c7483b00a90d928326f3eb9f606a",
+    "semantic_hash": ""
+  },
+  "projects/eclipse/observability.mp4": {
+    "mtime": 1796310502.2308335,
+    "seen": 1796310624.430784,
+    "ast_hash": "8da92c4052b088afdb73d302ea4ce3dd",
+    "semantic_hash": ""
+  },
+  "projects/eclipse/service-ai.mp4": {
+    "mtime": 1796310501.0616734,
+    "seen": 1796310624.4307861,
+    "ast_hash": "f6a446b4edabf325efecf15ebe74d76f",
+    "semantic_hash": ""
+  },
+  "projects/eclipse/terraform.mp4": {
+    "mtime": 1796310499.947774,
+    "seen": 1796310624.430787,
+    "ast_hash": "25dfb43eacd94634d9eccd99143ac313",
     "semantic_hash": ""
   }
 }

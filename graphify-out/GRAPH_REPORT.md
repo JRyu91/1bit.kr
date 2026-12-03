@@ -1,9 +1,9 @@
-# Graph Report - 1bit.kr  (2026-11-15)
+# Graph Report - 1bit.kr  (2026-12-04)
 
 ## Corpus Check
-- 50 files · ~464,243 words
+- 50 files · ~464,301 words
 - Verdict: corpus is large enough that graph structure adds value.
-- Unclassified: 8 file(s) not represented in the graph (top: .css 5, (none) 2, .zip 1)
+- Unclassified: 10 file(s) not represented in the graph (top: .css 6, (none) 2, .pptx 1)
 
 ## Summary
 - 376 nodes · 550 edges · 28 communities (13 shown, 15 thin omitted)
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `9f2d93d6`
+- Built from commit: `4aa68a69`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
