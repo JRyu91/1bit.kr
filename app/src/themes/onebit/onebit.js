@@ -92,9 +92,9 @@ export const onebitTheme = {
     "--_astryx-pre-tempo-duration-slow": "700ms",
     "--_astryx-pre-tempo-duration-slow-max": "935ms",
     "--_astryx-motion-tempo": "1",
-    "--font-family-body": "\"Malgun Gothic\", system-ui, sans-serif",
-    "--font-family-heading": "\"Malgun Gothic\", system-ui, sans-serif",
-    "--font-family-code": "ui-monospace, \"SF Mono\", Monaco, Consolas, \"Liberation Mono\", \"Courier New\", monospace",
+    "--font-family-body": "\"Noto Sans KR\", system-ui, sans-serif",
+    "--font-family-heading": "\"Noto Sans KR\", system-ui, sans-serif",
+    "--font-family-code": "\"Noto Sans KR\", system-ui, sans-serif",
     "--color-syntax-keyword": "light-dark(#6b187c, #efa8ff)",
     "--color-syntax-string": "light-dark(#0b5615, #a4d6a3)",
     "--color-syntax-comment": "light-dark(#525252, #b9b9b9)",
@@ -491,15 +491,15 @@ export const onebitTheme = {
         "ratio": 1.2
       },
       "body": {
-        "family": "Malgun Gothic",
+        "family": "Noto Sans KR",
         "fallbacks": "system-ui, sans-serif"
       },
       "heading": {
         "weight": "bold"
       },
       "code": {
-        "family": "ui-monospace",
-        "fallbacks": "\"SF Mono\", Monaco, Consolas, \"Liberation Mono\", \"Courier New\", monospace"
+        "family": "Noto Sans KR",
+        "fallbacks": "system-ui, sans-serif"
       }
     },
     "motion": {

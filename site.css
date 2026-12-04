@@ -1,7 +1,9 @@
+@import url('/assets/site-font.css');
+
 :root{
  --cream:#FFF9ED;--green:#355E3B;--green-deep:#2B4D30;--ink:#26382B;--muted:#5B6A5E;--line:#D9C7A3;--sage:#A2AD84;--sage-tint:#ECEDE2;--surface:var(--cream);--line-strong:#C9C3A6;--on-green-sub:#D5DDCB;--live-bg:#F8E4D7;--live-ink:#994320;
  --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:20px;--s6:24px;--s8:32px;--s10:40px;--s12:48px;--s14:56px;
- --radius:6px;--sans:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;
+ --radius:6px;--sans:var(--site-font);
  --t-display:clamp(40px,4.2vw,56px);--t-display-lh:1.12;--t-display-ls:-.025em;--t-display-w:600;--t-lead:17px;--t-lead-lh:1.75;--t-label:14px;--t-label-lh:1.4;--t-title:18px;--t-title-lh:1.35;--t-title-ls:-.01em;--t-caption:14px;--t-caption-lh:1.5;
 }
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}

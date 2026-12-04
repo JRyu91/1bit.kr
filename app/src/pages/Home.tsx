@@ -19,9 +19,9 @@ const cover: CSSProperties = {width: '100%', height: '100%', objectFit: 'contain
 
 const metrics = [
   {label: 'Experience', value: '약 9년', note: '통신 장비 검증·기술지원 · 2017~2026'},
-  {label: 'Cloud Projects', value: '5건', note: '진행 중 1 포함 · 해커톤 1위'},
+  {label: 'Cloud Projects', value: '5건', note: '최종 프로젝트 1위 · 해커톤 1위'},
   {label: 'Certification', value: '정보처리기사', note: '2026.06 취득 · AWS SAA-C03 준비 중'},
-  {label: 'Training', value: '2026.05~12', note: 'KT Cloud Infra 과정 · 2026.05.12~12.03 수료 예정'},
+  {label: 'Training', value: '2026.05~12', note: 'KT Cloud Infra 과정 수료 · 우수 수료생 선정'},
 ].map(m => ({...m, note: keepDots(m.note)}));
 const featured = projects.filter(project => project.id === 'final' || project.id === 'personal');
 
@@ -71,11 +71,12 @@ export default function Home() {
               </VStack>
               <HStack gap={3} wrap="wrap" hAlign="center">
                 <Button
-                  label="Profile"
+                  label="Portfolio"
                   variant="primary"
-                  href="/profile/"
+                  href="/portfolio/"
                   endContent={<Icon icon={ArrowRightIcon} size="sm" color="inherit" />}
                 />
+                <Button label="Profile" variant="secondary" href="/profile/" />
                 <Button label="Contact" variant="secondary" href="/contact/" />
               </HStack>
             </VStack>

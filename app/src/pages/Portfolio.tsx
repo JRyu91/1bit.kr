@@ -88,17 +88,26 @@ function Details({project, onZoom, onSlides}: {project: Project; onZoom: () => v
       <HStack gap={4} wrap="wrap" vAlign="center">
         {project.pdf ? (
           <Button label="View slides" variant="secondary" onClick={onSlides} />
-        ) : (
-          <Button label="View architecture" variant="secondary" onClick={onZoom} />
-        )}
-        {project.pdf && project.compact && <Button label="View architecture" variant="secondary" onClick={onZoom} />}
+        ) : null}
+        {(!project.pdf || project.compact || project.pptx) && <Button label="View architecture" variant="secondary" onClick={onZoom} />}
         {project.pdf && (
           <Link href={project.pdf} download>
             Slides PDF {project.size}
           </Link>
         )}
+        {project.pptx && <Link href={project.pptx} download>Slides PPTX</Link>}
         {project.service && <Link href={project.service.href}>{project.service.label}</Link>}
       </HStack>
+      {project.demos && (
+        <VStack gap={2}>
+          <Heading level={4}>시연 영상</Heading>
+          <HStack gap={3} wrap="wrap">
+            {project.demos.map(demo => (
+              <Link key={demo.href} href={demo.href} target="_blank" rel="noopener">{demo.label}</Link>
+            ))}
+          </HStack>
+        </VStack>
+      )}
     </VStack>
   );
 }
@@ -173,8 +182,7 @@ export default function Portfolio() {
                     기술을 검증하던 경험에서, 시스템을 운영하는 역량으로
                   </Text>
                   <Text type="supporting" justify="center" textWrap="pretty">
-                    최근 프로젝트부터 담당 업무와 팀 전체 구성을 나눠 정리했습니다. 도면을 누르면 크게 볼 수 있고, PDF는 발표 당시
-                    원본입니다. 진행 중인 최종 프로젝트는 현재 설계 기준 아키텍처만 공개합니다.
+                    프로젝트별 담당 업무와 아키텍처를 정리했습니다. 도면을 누르면 확대할 수 있고, 최종 프로젝트 발표자료에서 시연 영상을 열 수 있습니다.
                   </Text>
                 </VStack>
               </VStack>
@@ -206,7 +214,7 @@ export default function Portfolio() {
             header={
               <DialogHeader
                 title={slides.title}
-                subtitle="자료가 보이지 않으면 Open original을 눌러 주세요."
+                subtitle={slides.demos ? "시연 페이지의 썸네일을 누르면 영상이 열립니다." : "자료가 보이지 않으면 Open original을 눌러 주세요."}
                 onOpenChange={() => setSlides(null)}
                 endContent={<Button label="Open original" size="sm" href={slides.pdf} target="_blank" />}
               />

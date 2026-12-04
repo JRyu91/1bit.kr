@@ -39,9 +39,10 @@ const skills = rows([
 ]);
 // 수상·교육은 키-값이 아니라 목록이라 List로 보여준다.
 const awards = rows([
+  ['KT Cloud Infra 과정 최종 프로젝트 1위', 'Team Eclipse · 6인 팀 팀장·PM'],
   ['KT Cloud Infra 과정 해커톤 1위', 'Partnerhub Cloud · 7인 팀 팀장·PM'],
   ['개인 프로젝트 우수 사례 선정·발표', 'KT Cloud Infra 과정 · 시간 낭비의 숲 웹게임 운영 인프라'],
-  ['KT Cloud Infra 과정 (국비 직업훈련)', '2026.05.12~2026.12.03 수료 예정'],
+  ['KT Cloud Infra 과정 (국비 직업훈련)', '2026.05.12~2026.12.03 수료 · 우수 수료생 선정'],
   ['ISO 45001 내부심사원 교육', '2022.09 · 한국경영기술센터'],
 ]);
 const credentials = rows([
