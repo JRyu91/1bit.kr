@@ -312,9 +312,9 @@
     "semantic_hash": ""
   },
   "app/src/Shell.tsx": {
-    "mtime": 1796406607.4740841,
-    "seen": 1796406609.45136,
-    "ast_hash": "5fe8b4f556d2ecd4b3e6fde6bea4754f",
+    "mtime": 1796406968.4739404,
+    "seen": 1796407049.94281,
+    "ast_hash": "dbed1c9cb68f93355b90bc6788ad42f9",
     "semantic_hash": ""
   },
   "app/src/astryx-themes.ts": {
@@ -324,33 +324,33 @@
     "semantic_hash": ""
   },
   "app/src/main.tsx": {
-    "mtime": 1796406607.4739914,
-    "seen": 1796406609.451403,
+    "mtime": 1796406654.5084672,
+    "seen": 1796407049.942855,
     "ast_hash": "ed111167859fb92d2e4533eec1d589d7",
     "semantic_hash": ""
   },
   "app/src/pages/Contact.tsx": {
-    "mtime": 1794664259.5740902,
-    "seen": 1794664529.117335,
-    "ast_hash": "cea9b91e21a858c2962eaf81c669226f",
+    "mtime": 1796406997.6830053,
+    "seen": 1796407049.9428558,
+    "ast_hash": "0d415c593b04db50d9da21c48fd8a782",
     "semantic_hash": ""
   },
   "app/src/pages/Home.tsx": {
-    "mtime": 1796345056.3524399,
-    "seen": 1796389182.0340428,
-    "ast_hash": "62e52fa2b7d396daca4bb69d474ecf11",
+    "mtime": 1796407048.503563,
+    "seen": 1796407049.942857,
+    "ast_hash": "de867eb838275d117ba58915f1a7077a",
     "semantic_hash": ""
   },
   "app/src/pages/Portfolio.tsx": {
-    "mtime": 1796345056.3526697,
-    "seen": 1796389182.0340438,
-    "ast_hash": "c77f143f9d570701605e1c380da4cb66",
+    "mtime": 1796407048.5037816,
+    "seen": 1796407049.942858,
+    "ast_hash": "eb8e1b2ae21b5c2a7b1d5c27fde4305d",
     "semantic_hash": ""
   },
   "app/src/pages/Profile.tsx": {
-    "mtime": 1796345056.3528883,
-    "seen": 1796389182.034045,
-    "ast_hash": "86c95141e881eda9731b01f8492615b7",
+    "mtime": 1796407048.504092,
+    "seen": 1796407049.942859,
+    "ast_hash": "abbb267587ea0615ff10721c41fc0ae2",
     "semantic_hash": ""
   },
   "app/src/themes/onebit/onebit.css.d.ts": {
@@ -408,8 +408,8 @@
     "semantic_hash": ""
   },
   "app/vite.config.ts": {
-    "mtime": 1796406607.4741604,
-    "seen": 1796406609.451756,
+    "mtime": 1796406654.5085742,
+    "seen": 1796407049.943143,
     "ast_hash": "38697e85dfa6efaa1b0d8b9f298108e8",
     "semantic_hash": ""
   },

@@ -4,15 +4,15 @@ import {TopNav, TopNavItem} from '@astryxdesign/core/TopNav';
 import {DropdownMenu} from '@astryxdesign/core/DropdownMenu';
 import {Icon} from '@astryxdesign/core/Icon';
 import {Button} from '@astryxdesign/core/Button';
-import {CheckIcon, ComputerDesktopIcon, HomeIcon, MoonIcon, SunIcon} from '@heroicons/react/24/outline';
+import {CheckIcon, ComputerDesktopIcon, MoonIcon, SunIcon} from '@heroicons/react/24/outline';
 
 export type Mode = 'system' | 'light' | 'dark';
 
 const menu = [
-  {id: 'profile', label: 'Profile', href: '/profile/'},
-  {id: 'portfolio', label: 'Portfolio', href: '/portfolio/'},
-  {id: 'game', label: 'Playground', href: '/game/'},
-  {id: 'contact', label: 'Contact', href: '/contact/'},
+  {id: 'profile', label: '경력', href: '/profile/'},
+  {id: 'portfolio', label: '프로젝트', href: '/portfolio/'},
+  {id: 'game', label: '웹게임', href: '/game/'},
+  {id: 'contact', label: '연락처', href: '/contact/'},
 ];
 const modes = [
   {id: 'system', label: 'System', icon: ComputerDesktopIcon},
@@ -30,8 +30,8 @@ export default function Shell({current, mode, onModeChange, children}: Props) {
       height="auto"
       topNav={
         <TopNav
-          label="Main menu"
-          heading={<Button label="Home" href="/" variant="ghost" isIconOnly icon={<Icon icon={HomeIcon} size="sm" />} />}
+          label="주 메뉴"
+          heading={<Button label="1bit.kr" href="/" variant="ghost" />}
           centerContent={menu.map(item => (
             <TopNavItem key={item.id} label={item.label} href={item.href} isSelected={item.id === current} />
           ))}

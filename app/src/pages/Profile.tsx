@@ -53,7 +53,7 @@ const credentials = rows([
 
 function PageHeader() {
   const isNarrow = useMediaQuery('(max-width: 768px)');
-  const contact = <Button label="Contact" variant="primary" href="/contact/" />;
+  const contact = <Button label="연락처" variant="primary" href="/contact/" />;
   return (
     <LayoutHeader hasDivider padding={6}>
       <VStack gap={3}>
@@ -62,7 +62,7 @@ function PageHeader() {
           <StackItem size="fill">
             <VStack gap={1}>
               <Heading level={1}>유준형</Heading>
-              <Text type="body">Cloud Engineer · SE · DevOps</Text>
+              <Text type="body">클라우드 인프라</Text>
               <Text type="supporting">{keepDots('통신 장비 검증·기술지원 약 9년')}</Text>
               {isNarrow && <HStack>{contact}</HStack>}
             </VStack>
@@ -70,22 +70,19 @@ function PageHeader() {
           {!isNarrow && contact}
         </HStack>
         <Text as="p" color="secondary" textWrap="pretty">
-          9년간 광통신 장비 검증과 기술 지원, 유지보수를 맡았습니다. 현장에서 장비 문제를 분석하고 해결해 온 경험을 바탕으로 클라우드와
-          시스템 인프라로 업무 영역을 넓히고 있습니다.
+          광모듈과 전송 장비를 검증하고, 현장에서 장애 원인을 분석했습니다. KT Cloud Infra 과정에서는
+          AWS·GCP에 서비스를 배포하고 장애 복구와 운영 자동화를 실습했습니다.
         </Text>
       </VStack>
     </LayoutHeader>
   );
 }
 
-function InfoSection({title, note, items, isNarrow}: {title: string; note: string; items: string[][]; isNarrow: boolean}) {
+function InfoSection({title, items, isNarrow}: {title: string; items: string[][]; isNarrow: boolean}) {
   return (
-    <Section padding={6}>
+    <Section paddingBlock={5} paddingInline={6}>
       <VStack gap={4}>
-        <VStack gap={1}>
-          <Heading level={2}>{title}</Heading>
-          <Text type="supporting">{note}</Text>
-        </VStack>
+        <Heading level={2}>{title}</Heading>
         <MetadataList label={{position: isNarrow ? 'top' : 'start', width: isNarrow ? undefined : LABEL_WIDTH}}>
           {items.map(([label, value]) => (
             <MetadataListItem key={value} label={label}>
@@ -103,22 +100,22 @@ export default function Profile() {
   return (
     <Layout
       height="auto"
-      contentWidth={960}
+      contentWidth={864}
       defaultHasDividers
       header={<PageHeader />}
       content={
         <LayoutContent padding={6}>
           <VStack gap={4}>
-            <Section padding={6}>
+            <Section paddingBlock={5} paddingInline={6}>
               <VStack gap={4}>
-                <Heading level={2}>Experience</Heading>
+                <Heading level={2}>경력</Heading>
                 <VStack gap={1}>
                   <Heading level={3}>(주)자람테크놀로지</Heading>
                   <Text type="supporting">{keepDots('사업부 품질기술팀 과장 · 2017.02~2026.04 (9년 2개월)')}</Text>
                 </VStack>
                 <VStack gap={2}>
                   <HStack gap={2} vAlign="center" wrap="wrap">
-                    <Heading level={4}>Key Results</Heading>
+                    <Heading level={4}>검증 성과</Heading>
                     <Text type="supporting">BMT 기술 검증 담당</Text>
                   </HStack>
                   <MetadataList label={{position: 'start', width: isNarrow ? 64 : LABEL_WIDTH}}>
@@ -130,7 +127,7 @@ export default function Profile() {
                   </MetadataList>
                 </VStack>
                 <VStack gap={2}>
-                  <Heading level={4}>Work</Heading>
+                  <Heading level={4}>담당 업무</Heading>
                   <MetadataList label={{position: isNarrow ? 'top' : 'start', width: isNarrow ? undefined : LABEL_WIDTH}}>
                     {work.map(([label, value]) => (
                       <MetadataListItem key={label} label={label}>
@@ -141,11 +138,10 @@ export default function Profile() {
                 </VStack>
               </VStack>
             </Section>
-            <Section padding={6}>
+            <Section paddingBlock={5} paddingInline={6}>
               <VStack gap={4}>
                 <VStack gap={1}>
-                  <Heading level={2}>Cloud Projects</Heading>
-                  <Text type="supporting">{keepDots('KT Cloud Infra 과정의 개인·팀 프로젝트 · 최근 순')}</Text>
+                  <Heading level={2}>클라우드 프로젝트</Heading>
                 </VStack>
                 <List hasDividers edge="flush">
                   {projects.map(project => (
@@ -155,7 +151,7 @@ export default function Profile() {
                       label={
                         <HStack gap={2} vAlign="center" wrap="wrap">
                           <Text weight="bold">{project.title}</Text>
-                          <Text type="supporting">{`${project.tag} · ${project.period}`}</Text>
+                          <Text type="supporting">{project.period}</Text>
                         </HStack>
                       }
                       description={<Text type="supporting">{project.role}</Text>}
@@ -165,12 +161,11 @@ export default function Profile() {
                 </List>
               </VStack>
             </Section>
-            <InfoSection title="Skills" note="실무와 프로젝트에서 사용한 기술" items={skills} isNarrow={isNarrow} />
-            <Section padding={6}>
+            <InfoSection title="사용 기술" items={skills} isNarrow={isNarrow} />
+            <Section paddingBlock={5} paddingInline={6}>
               <VStack gap={4}>
                 <VStack gap={1}>
-                  <Heading level={2}>Awards & Training</Heading>
-                  <Text type="supporting">{keepDots('수상·교육 이력')}</Text>
+                  <Heading level={2}>수상·교육</Heading>
                 </VStack>
                 <List hasDividers edge="flush">
                   {awards.map(([label, value]) => (
@@ -179,7 +174,7 @@ export default function Profile() {
                 </List>
               </VStack>
             </Section>
-            <InfoSection title="Education & Certifications" note={keepDots('취득·준비 상태 구분')} items={credentials} isNarrow={isNarrow} />
+            <InfoSection title="학력·자격" items={credentials} isNarrow={isNarrow} />
           </VStack>
         </LayoutContent>
       }
