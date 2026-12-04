@@ -1,127 +1,108 @@
-// 틀: Astryx `centered-hero` 페이지 템플릿 + `dashboard` 템플릿의 지표 카드(MetricCard) 블록.
 import type {CSSProperties} from 'react';
-import {VStack, HStack, Layout, LayoutContent} from '@astryxdesign/core/Layout';
-import {Grid} from '@astryxdesign/core/Grid';
-import {Card} from '@astryxdesign/core/Card';
-import {ClickableCard} from '@astryxdesign/core/ClickableCard';
+import {useMediaQuery} from '@astryxdesign/core/hooks';
+import {VStack, HStack, Layout, LayoutContent, StackItem} from '@astryxdesign/core/Layout';
 import {Text, Heading} from '@astryxdesign/core/Text';
 import {Button} from '@astryxdesign/core/Button';
 import {Link} from '@astryxdesign/core/Link';
-import {Icon} from '@astryxdesign/core/Icon';
-import {AspectRatio} from '@astryxdesign/core/AspectRatio';
-import {ArrowRightIcon} from '@heroicons/react/20/solid';
+import {Divider} from '@astryxdesign/core/Divider';
 import {projects} from '../data/projects';
-import {keepDots} from '../text';
 
-const heroImage: CSSProperties = {width: '100%', height: '100%', objectFit: 'contain', imageRendering: 'pixelated'};
-// 도면은 흰 바탕 그림이라 다크 모드에서도 흰 판 위에 올린다.
-const cover: CSSProperties = {width: '100%', height: '100%', objectFit: 'contain', backgroundColor: 'var(--color-on-dark)'};
+const character: CSSProperties = {
+  display: 'block',
+  width: '100%',
+  height: 'auto',
+  imageRendering: 'pixelated',
+  backgroundColor: 'color-mix(in srgb, var(--color-accent) 9%, var(--color-background-surface))',
+  borderRadius: 'var(--radius-lg, 12px)',
+};
 
-const metrics = [
-  {label: 'Experience', value: '약 9년', note: '통신 장비 검증·기술지원 · 2017~2026'},
-  {label: 'Cloud Projects', value: '5건', note: '최종 프로젝트 1위 · 해커톤 1위'},
-  {label: 'Certification', value: '정보처리기사', note: '2026.06 취득 · AWS SAA-C03 준비 중'},
-  {label: 'Training', value: '2026.05~12', note: 'KT Cloud Infra 과정 수료 · 우수 수료생 선정'},
-].map(m => ({...m, note: keepDots(m.note)}));
-const featured = projects.filter(project => project.id === 'final' || project.id === 'personal');
+const thumbnail: CSSProperties = {
+  display: 'block',
+  width: '100%',
+  aspectRatio: '4 / 3',
+  objectFit: 'contain',
+  backgroundColor: 'white',
+  border: '1px solid var(--color-border)',
+  borderRadius: 'var(--radius-sm, 6px)',
+};
 
-function MetricCard({label, value, note}: {label: string; value: string; note: string}) {
-  return (
-    <Card>
-      <VStack gap={2}>
-        <Text type="label">{label}</Text>
-        <Text size="xl" weight="bold" color="accent">
-          {value}
-        </Text>
-        <Text type="supporting" color="secondary">
-          {note}
-        </Text>
-      </VStack>
-    </Card>
-  );
-}
+const featured = [
+  {
+    project: projects.find(project => project.id === 'final')!,
+    title: 'Team Eclipse 멀티클라우드 인프라',
+    context: '팀 프로젝트 1위',
+    work: '팀장을 맡아 AWS와 KT Cloud를 연결하고, Terraform으로 운영·복구 환경을 구성했습니다.',
+  },
+  {
+    project: projects.find(project => project.id === 'personal')!,
+    title: '시간 낭비의 숲',
+    context: '개인 프로젝트 우수 사례',
+    work: '직접 만든 웹게임을 GKE에 배포하고, 게임 채널을 상시 운영용과 확장용으로 나눴습니다.',
+  },
+];
 
 export default function Home() {
+  const narrow = useMediaQuery('(max-width: 600px)');
   return (
-    <Layout
-      height="auto"
-      contentWidth={1100}
-      content={
-        <LayoutContent padding={6}>
-          <VStack gap={10}>
-            <VStack gap={6} hAlign="center">
-              <VStack width={200}>
-                <AspectRatio ratio={1}>
-                  <picture>
-                    <source srcSet="/assets/bow.gif" type="image/gif" media="(prefers-reduced-motion: no-preference)" />
-                    <img style={heroImage} src="/assets/bow.png" alt="허리를 숙여 인사하는 유준형 픽셀 캐릭터" />
-                  </picture>
-                </AspectRatio>
+    <Layout height="auto" contentWidth={864} content={
+      <LayoutContent padding={6} isScrollable={false}>
+        <VStack gap={narrow ? 8 : 10}>
+          <VStack gap={4} maxWidth={680} paddingBlock={narrow ? 3 : 8}>
+            <HStack gap={4} vAlign="center">
+              <StackItem size="fill">
+                <VStack gap={2}>
+                  <Heading level={1} type="display-1">유준형</Heading>
+                  <Text weight="bold" color="accent">클라우드 인프라</Text>
+                </VStack>
+              </StackItem>
+              <VStack width={narrow ? 86 : 128}>
+                <picture>
+                  <source srcSet="/assets/bow.gif" type="image/gif" media="(prefers-reduced-motion: no-preference)" />
+                  <img style={character} src="/assets/bow.png" width={256} height={256} alt="인사하는 유준형 픽셀 캐릭터" />
+                </picture>
               </VStack>
-              <VStack gap={3} hAlign="center">
-                <Text type="label" color="accent">
-                  Cloud Engineer · SE · DevOps
-                </Text>
-                <Heading level={1} type="display-2" justify="center" textWrap="balance">
-                  유준형
-                </Heading>
-                <Text type="body" color="secondary" justify="center" textWrap="balance">
-                  {keepDots('통신 장비 검증·기술지원 약 9년의 경험을 바탕으로, 클라우드 엔지니어·SE·DevOps 직무를 준비합니다.')}
-                </Text>
-              </VStack>
-              <HStack gap={3} wrap="wrap" hAlign="center">
-                <Button
-                  label="Portfolio"
-                  variant="primary"
-                  href="/portfolio/"
-                  endContent={<Icon icon={ArrowRightIcon} size="sm" color="inherit" />}
-                />
-                <Button label="Profile" variant="secondary" href="/profile/" />
-                <Button label="Contact" variant="secondary" href="/contact/" />
-              </HStack>
+            </HStack>
+            <VStack maxWidth="56ch">
+              <Text as="p" type="large" weight="normal" textWrap="pretty">
+                광통신 장비를 9년간 검증하고 현장 장애에 대응했습니다. AWS·GCP에서는 서비스를 배포하고 복구 절차를 자동화했습니다.
+              </Text>
             </VStack>
-
-            <Grid columns={{minWidth: 220, repeat: 'fit'}} gap={4}>
-              {metrics.map(metric => (
-                <MetricCard key={metric.label} {...metric} />
-              ))}
-            </Grid>
-
-            <VStack gap={4}>
-              <HStack hAlign="between" vAlign="center" wrap="wrap" gap={2}>
-                <Heading level={2}>Featured Projects</Heading>
-                <Link href="/portfolio/">View all projects</Link>
-              </HStack>
-              <Grid columns={{minWidth: 300, max: 2}} gap={6}>
-                {featured.map(project => (
-                  <ClickableCard key={project.id} label={`${project.title} 자세히 보기`} href={`/portfolio/#${project.id}`} padding={0}>
-                    <VStack gap={0}>
-                      <AspectRatio ratio={16 / 9}>
-                        <img style={cover} src={project.image} alt={project.alt} loading="lazy" />
-                      </AspectRatio>
-                      <VStack gap={2} padding={5}>
-                        <HStack gap={2} vAlign="center" wrap="wrap">
-                          <Text type="label" color="accent">
-                            {project.tag}
-                          </Text>
-                          {(project.inProgress || project.service) && (
-                            <Text type="supporting">
-                              {project.inProgress ? '· In progress' : '· Live'}
-                            </Text>
-                          )}
-                        </HStack>
-                        <Heading level={3}>{project.title}</Heading>
-                        <Text type="supporting">{`${project.period} · ${project.team}`}</Text>
-                        <Text type="supporting">{project.role}</Text>
-                      </VStack>
-                    </VStack>
-                  </ClickableCard>
-                ))}
-              </Grid>
-            </VStack>
+            <HStack gap={4} vAlign="center" wrap="wrap">
+              <Button label="경력 보기" variant="secondary" href="/profile/" />
+              <Link href="/contact/">연락처</Link>
+            </HStack>
           </VStack>
-        </LayoutContent>
-      }
-    />
+          <VStack gap={3}>
+            <HStack hAlign="between" vAlign="center" wrap="wrap" gap={2}>
+              <Heading level={2}>대표 프로젝트</Heading>
+              <Link href="/portfolio/">전체 프로젝트</Link>
+            </HStack>
+            {featured.map(({project, title, context, work}) => (
+              <VStack key={project.id} gap={3}>
+                <Divider />
+                <HStack gap={narrow ? 3 : 6} vAlign="start">
+                  <StackItem size="fill">
+                    <VStack gap={1}>
+                      <Text type="supporting" color="accent">{context}</Text>
+                      <Heading level={3}>
+                        <Link href={`/portfolio/#${project.id}`} type="inherit">{title}</Link>
+                      </Heading>
+                      <Text as="p" type="supporting" textWrap="pretty">{work}</Text>
+                    </VStack>
+                  </StackItem>
+                  <VStack width={narrow ? 88 : 160} style={{flexShrink: 0}}>
+                    <img style={thumbnail} src={project.image} alt={project.alt} loading="lazy" />
+                  </VStack>
+                </HStack>
+              </VStack>
+            ))}
+            <Divider />
+          </VStack>
+          <Text as="p" type="supporting" color="secondary">
+            KT Cloud Infra 과정 우수 수료생 · 정보처리기사
+          </Text>
+        </VStack>
+      </LayoutContent>
+    } />
   );
 }
