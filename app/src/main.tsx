@@ -11,7 +11,6 @@ const pages = {
   portfolio: () => import('./pages/Portfolio'),
   contact: () => import('./pages/Contact'),
   quiz: () => import('./pages/Quiz'),
-  game2: () => import('./pages/WordTrail'),
 };
 const [, current, sub] = location.pathname.split('/');
 const Page = lazy(

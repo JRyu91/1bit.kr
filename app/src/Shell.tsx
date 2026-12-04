@@ -12,7 +12,6 @@ const menu = [
   {id: 'profile', label: 'Profile', href: '/profile/'},
   {id: 'portfolio', label: 'Portfolio', href: '/portfolio/'},
   {id: 'game', label: 'Playground', href: '/game/'},
-  {id: 'game2', label: '단어 퍼즐', href: '/game2/'},
   {id: 'contact', label: 'Contact', href: '/contact/'},
 ];
 const modes = [

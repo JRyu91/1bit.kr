@@ -312,9 +312,9 @@
     "semantic_hash": ""
   },
   "app/src/Shell.tsx": {
-    "mtime": 1796389227.875552,
-    "seen": 1796390851.4056141,
-    "ast_hash": "64783aaf7579c16a8f14a1e4c699bdd5",
+    "mtime": 1796406607.4740841,
+    "seen": 1796406609.45136,
+    "ast_hash": "5fe8b4f556d2ecd4b3e6fde6bea4754f",
     "semantic_hash": ""
   },
   "app/src/astryx-themes.ts": {
@@ -324,9 +324,9 @@
     "semantic_hash": ""
   },
   "app/src/main.tsx": {
-    "mtime": 1796389227.8756647,
-    "seen": 1796390851.405654,
-    "ast_hash": "5bbb5bd75ee9be5ab41d85ba31e1b635",
+    "mtime": 1796406607.4739914,
+    "seen": 1796406609.451403,
+    "ast_hash": "ed111167859fb92d2e4533eec1d589d7",
     "semantic_hash": ""
   },
   "app/src/pages/Contact.tsx": {
@@ -408,9 +408,9 @@
     "semantic_hash": ""
   },
   "app/vite.config.ts": {
-    "mtime": 1796389227.8759172,
-    "seen": 1796390851.405994,
-    "ast_hash": "b349d2059987466cb6330b71feae9bba",
+    "mtime": 1796406607.4741604,
+    "seen": 1796406609.451756,
+    "ast_hash": "38697e85dfa6efaa1b0d8b9f298108e8",
     "semantic_hash": ""
   },
   "app/AGENTS.md": {
@@ -581,27 +581,15 @@
     "ast_hash": "25dfb43eacd94634d9eccd99143ac313",
     "semantic_hash": ""
   },
-  "app/src/pages/WordTrail.tsx": {
-    "mtime": 1796391584.2700815,
-    "seen": 1796391615.869693,
-    "ast_hash": "c14bec23ce41431962d797f155f2d722",
-    "semantic_hash": ""
-  },
-  "app/game2/index.html": {
-    "mtime": 1796389227.875415,
-    "seen": 1796390851.406347,
-    "ast_hash": "43a783fdc8ac36a2bae379daf3dd812d",
-    "semantic_hash": ""
-  },
   "game2-api/server.mjs": {
-    "mtime": 1796391491.8347795,
-    "seen": 1796391615.8699808,
+    "mtime": 1796391659.6465657,
+    "seen": 1796406609.45179,
     "ast_hash": "aa0bd774911f03f297c1fc6ce300964a",
     "semantic_hash": ""
   },
   "game2-api/server.test.mjs": {
-    "mtime": 1796391614.9706292,
-    "seen": 1796391615.869982,
+    "mtime": 1796391659.646697,
+    "seen": 1796406609.451791,
     "ast_hash": "612b4fa0c903b7c1115a1134e01783ea",
     "semantic_hash": ""
   }
