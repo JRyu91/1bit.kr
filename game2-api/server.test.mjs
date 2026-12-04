@@ -40,3 +40,36 @@ test('validates guesses, scores misses, and reveals only at the end of a round',
   assert.equal(second.answer, undefined);
   assert.deepEqual(await (await send('기차', second.attempt)).json(), {correct: false, heat: '뜨거움', answer: '연못'});
 });
+
+test('validates noun hints and keeps custom answers out of the response until revealed', async t => {
+  const server = createGameServer({
+    key: 'test signing key for game round state',
+    answers: [['연못']],
+    vectors: [[1, 0]],
+    embed: async () => [1, 0],
+    classify: async hints => hints.map(hint => hint !== '달리다'),
+  }).listen(0, '127.0.0.1');
+  t.after(() => server.close());
+  await once(server, 'listening');
+  const url = `http://127.0.0.1:${server.address().port}`;
+  const send = (path, body) => fetch(url + path, {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify(body),
+  });
+  const answer = '신발';
+  assert.equal((await send('/round', {answer, hints: ['운동', '달리기', '신발']})).status, 400);
+  const rejected = await send('/round', {answer, hints: ['운동', '달리다', '끈']});
+  assert.equal(rejected.status, 422);
+  assert.deepEqual(await rejected.json(), {invalid: [2]});
+  const created = await send('/round', {answer, hints: ['운동', '달리기', '끈']});
+  assert.equal(created.status, 201);
+  const {round, answer: leaked} = await created.json();
+  assert.equal(leaked, undefined);
+  assert.equal(Buffer.from(round, 'base64url').includes(answer), false);
+  assert.equal((await send('/guess', {round: 'broken', word: '우산'})).status, 410);
+  const miss = await (await send('/guess', {round, word: '운동'})).json();
+  assert.equal(miss.heat, '뜨거움');
+  assert.equal(miss.answer, undefined);
+  assert.deepEqual(await (await send('/guess', {round, word: answer, attempt: miss.attempt})).json(), {correct: true, answer});
+});
