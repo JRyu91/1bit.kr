@@ -1,17 +1,17 @@
-# Graph Report - 1bit.kr  (2026-12-04)
+# Graph Report - 1bit.kr  (2026-12-05)
 
 ## Corpus Check
-- 53 files · ~466,663 words
+- 52 files · ~465,644 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 13 file(s) not represented in the graph (top: .css 6, (none) 5, .pptx 1)
 
 ## Summary
-- 406 nodes · 596 edges · 30 communities (15 shown, 15 thin omitted)
+- 396 nodes · 581 edges · 29 communities (14 shown, 15 thin omitted)
 - Extraction: 96% EXTRACTED · 4% INFERRED · 0% AMBIGUOUS · INFERRED: 22 edges (avg confidence: 0.85)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `6dbb9b5d`
+- Built from commit: `0d2df5d7`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -38,7 +38,6 @@
 - engine.d.ts
 - Profile.tsx
 - server.mjs
-- WordTrail.tsx
 
 ## God Nodes (most connected - your core abstractions)
 1. `Quiz()` - 22 edges
@@ -46,10 +45,10 @@
 3. `compilerOptions` - 18 edges
 4. `compilerOptions` - 15 edges
 5. `QuizAccount` - 15 edges
-6. `@astryxdesign/core` - 13 edges
-7. `react` - 10 edges
-8. `api()` - 10 edges
-9. `keepDots()` - 10 edges
+6. `@astryxdesign/core` - 12 edges
+7. `api()` - 10 edges
+8. `keepDots()` - 10 edges
+9. `react` - 9 edges
 10. `createGameServer()` - 9 edges
 
 ## Surprising Connections (you probably didn't know these)
@@ -67,7 +66,7 @@
 ## Import Cycles
 - None detected.
 
-## Communities (30 total, 15 thin omitted)
+## Communities (29 total, 15 thin omitted)
 
 ### Community 0 - "Quiz"
 Cohesion: 0.17
@@ -83,7 +82,7 @@ Nodes (22): before, full, other, s, answer(), claimGoal(), daily(), recoverNavig
 
 ### Community 4 - "main.tsx"
 Cohesion: 0.07
-Nodes (30): dependencies, @astryxdesign/core@^0.7.15, @astryxdesign/theme-neutral@^0.7.15, react@^19.3.1, react-dom@^19.3.1, @stylexjs/stylex@^0.19.2, defaultThemeSlug, themes (+22 more)
+Nodes (32): dependencies, @astryxdesign/core@^0.7.15, @astryxdesign/theme-neutral@^0.7.15, @heroicons/react@^2.2.0, react@^19.3.1, react-dom@^19.3.1, @stylexjs/stylex@^0.19.2, defaultThemeSlug (+24 more)
 
 ### Community 8 - "quiz.js"
 Cohesion: 0.54
@@ -118,16 +117,12 @@ Cohesion: 0.14
 Nodes (4): Daily, Question, QuizRecord, QuizState
 
 ### Community 27 - "Profile.tsx"
-Cohesion: 0.09
-Nodes (30): @heroicons/react@^2.2.0, fix(), Project, projects, raw, cover, featured, heroImage (+22 more)
+Cohesion: 0.10
+Nodes (28): fix(), Project, projects, raw, cover, featured, heroImage, Home() (+20 more)
 
 ### Community 28 - "server.mjs"
 Cohesion: 0.15
 Nodes (11): allowedOrigins, classifyHints(), createGameServer(), embedWord(), normalizeWord(), openRound(), readAttempt(), sealRound() (+3 more)
-
-### Community 29 - "WordTrail.tsx"
-Cohesion: 0.27
-Nodes (7): CustomRound, post(), puzzles, RoundForm(), create(), WordTrail(), submit()
 
 ## Knowledge Gaps
 - **15 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
@@ -135,17 +130,17 @@ Nodes (7): CustomRound, post(), puzzles, RoundForm(), create(), WordTrail(), sub
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `@astryxdesign/core` connect `main.tsx` to `Quiz.tsx`, `Profile.tsx`, `WordTrail.tsx`, `package.json`?**
-  _High betweenness centrality (0.093) - this node is a cross-community bridge._
+- **Why does `@astryxdesign/core` connect `main.tsx` to `Quiz.tsx`, `Profile.tsx`, `package.json`?**
+  _High betweenness centrality (0.087) - this node is a cross-community bridge._
 - **Are the 9 inferred relationships involving `Quiz()` (e.g. with `backup()` and `.importGuest()`) actually correct?**
   _`Quiz()` has 9 INFERRED edges - model-reasoned connections that need verification._
 - **Should `viewer.test.cjs` be split into smaller, more focused modules?**
   _Cohesion score 0.05758582502768549 - nodes in this community are weakly interconnected._
-- **Why does `react` connect `main.tsx` to `Quiz.tsx`, `Profile.tsx`, `WordTrail.tsx`, `package.json`?**
-  _High betweenness centrality (0.068) - this node is a cross-community bridge._
+- **Why does `react` connect `main.tsx` to `Quiz.tsx`, `Profile.tsx`, `package.json`?**
+  _High betweenness centrality (0.062) - this node is a cross-community bridge._
 - **Should `engine.test.cjs` be split into smaller, more focused modules?**
   _Cohesion score 0.08465608465608465 - nodes in this community are weakly interconnected._
 - **Why does `Quiz()` connect `Quiz` to `Quiz.tsx`?**
   _High betweenness centrality (0.040) - this node is a cross-community bridge._
 - **Should `main.tsx` be split into smaller, more focused modules?**
-  _Cohesion score 0.07195121951219512 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.06976744186046512 - nodes in this community are weakly interconnected._
