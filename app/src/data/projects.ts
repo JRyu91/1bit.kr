@@ -21,6 +21,7 @@ export type Project = {
   role: string;
   duties: string[];
   achievements?: string[];
+  results?: string[];
   troubleshooting?: {title: string; text: string}[];
   why?: string;
   lessons?: string;
@@ -55,16 +56,27 @@ const raw: Project[] = [
     imageFull: '/projects/final-architecture-full.webp',
     alt: 'AWS 도쿄 EKS 주 운영·서울 DR Standby, KT Cloud 데이터 계층을 IPsec으로 연결한 멀티클라우드 아키텍처',
     summary:
-      '식품·제조업에 SaaS를 제공하는 멀티클라우드 인프라입니다. AWS 도쿄 EKS가 주 운영을 맡고, 서울은 Terraform으로 다시 세우는 DR Standby입니다. 데이터 계층은 KT Cloud에 두고 IPsec으로 연결합니다.',
-    role: '팀장·PM · 아키텍처 설계·Terraform 프로비저닝',
+      '제조·식품 기업에 재고·품질·전력 관리 SaaS를 제공하는 멀티클라우드 인프라입니다. 포털과 API는 AWS 도쿄 EKS에서 운영하고, 업무 데이터는 KT Cloud DX-M1에 둡니다. 외부 요청은 WAF가 검사하고, 허용된 API만 IPsec VPN으로 DB에 접속합니다. 도쿄에 장애가 나면 Route 53이 서울로 전환하고, DB는 DX-Central로 복제합니다.',
+    role: '팀장·PM · 아키텍처 설계·Terraform 통합',
     duties: [
-      '프로젝트 일정 관리 및 팀원별 업무 조율',
+      '6인 팀 일정 관리와 역할별 업무 조율',
       'AWS·KT Cloud 멀티클라우드 아키텍처 설계',
-      'Terraform 기반 Working/Standby 인프라 프로비저닝 구현',
-      '기술 이슈 검토 및 인프라 구성 방향 협의',
+      '네트워크·EKS 공통 모듈 재사용, 도쿄·서울 환경 설정 분리',
+      '기반망부터 EKS·보안·DNS까지 단계별 스택으로 변경 범위 분리',
+      'S3 원격 상태와 잠금으로 팀원 간 동시 수정 방지',
+      'AWS–KT Cloud VPN과 KT DB·방화벽 자원을 Terraform으로 통합 관리',
     ],
+    results: [
+      '도쿄 장애 후 같은 도메인에서 서울 응답까지 2분 17초(RTO 관측)',
+      'DB 복제 강제 중단 시험 데이터 손실 구간 3.291초(RPO 관측)',
+      'WAF 차단 403, 다른 고객 API·DB 직접 접근은 타임아웃으로 격리 확인',
+      '7일 가용성 99.97%(목표 99.5%), 부하 시험 47,103건 실패율 0%',
+      'OpenCost 추정 원가와 AWS 청구액 7일 일치율 97.5%',
+    ],
+    lessons:
+      '부족한 팀장을 믿고 따라와 준 팀원들에게 감사합니다. 인프라 전체를 이해하고 설계하려면 끊임없이 배우고 노력해야 한다는 것을 깨달았습니다.',
     techNote: 'Team stack',
-    tech: ['AWS', 'EKS', 'KT Cloud', 'Terraform', 'Istio', 'Argo CD', 'Karpenter', 'Harbor', 'Prometheus', 'Grafana'],
+    tech: ['AWS', 'EKS', 'KT Cloud', 'Terraform', 'Route 53', 'AWS WAF', 'IPsec VPN', 'Istio', 'Argo CD', 'Helm', 'Karpenter', 'Harbor', 'Prometheus', 'Grafana', 'OpenCost'],
   },
   {
     id: 'personal',

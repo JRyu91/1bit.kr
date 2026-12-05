@@ -31,7 +31,7 @@ const featured = [
     project: projects.find(project => project.id === 'final')!,
     title: 'Team Eclipse 멀티클라우드 인프라',
     context: '팀 프로젝트 1위',
-    work: '팀장을 맡아 AWS와 KT Cloud를 연결하고, Terraform으로 운영·복구 환경을 구성했습니다.',
+    work: '팀장을 맡아 AWS와 KT Cloud를 연결하고, Terraform으로 운영·복구 환경을 구성했습니다. 도쿄 장애 시 서울 전환까지 2분 17초를 관측했습니다.',
   },
   {
     project: projects.find(project => project.id === 'personal')!,

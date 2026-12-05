@@ -312,8 +312,8 @@
     "semantic_hash": ""
   },
   "app/src/Shell.tsx": {
-    "mtime": 1796406968.4739404,
-    "seen": 1796407049.94281,
+    "mtime": 1796407112.8595161,
+    "seen": 1796489742.8722382,
     "ast_hash": "dbed1c9cb68f93355b90bc6788ad42f9",
     "semantic_hash": ""
   },
@@ -330,26 +330,26 @@
     "semantic_hash": ""
   },
   "app/src/pages/Contact.tsx": {
-    "mtime": 1796406997.6830053,
-    "seen": 1796407049.9428558,
+    "mtime": 1796407112.8596358,
+    "seen": 1796489742.8722801,
     "ast_hash": "0d415c593b04db50d9da21c48fd8a782",
     "semantic_hash": ""
   },
   "app/src/pages/Home.tsx": {
-    "mtime": 1796407048.503563,
-    "seen": 1796407049.942857,
-    "ast_hash": "de867eb838275d117ba58915f1a7077a",
+    "mtime": 1796489737.4762332,
+    "seen": 1796489742.872281,
+    "ast_hash": "a451ed95fcf508d52666492203c3719b",
     "semantic_hash": ""
   },
   "app/src/pages/Portfolio.tsx": {
-    "mtime": 1796407048.5037816,
-    "seen": 1796407049.942858,
-    "ast_hash": "eb8e1b2ae21b5c2a7b1d5c27fde4305d",
+    "mtime": 1796489735.7861247,
+    "seen": 1796489742.872282,
+    "ast_hash": "d47be5f8a33479f102c427ecc9cc8602",
     "semantic_hash": ""
   },
   "app/src/pages/Profile.tsx": {
-    "mtime": 1796407048.504092,
-    "seen": 1796407049.942859,
+    "mtime": 1796407112.8601172,
+    "seen": 1796489742.872283,
     "ast_hash": "abbb267587ea0615ff10721c41fc0ae2",
     "semantic_hash": ""
   },
@@ -504,9 +504,9 @@
     "semantic_hash": ""
   },
   "app/src/data/projects.ts": {
-    "mtime": 1796345056.3521628,
-    "seen": 1796389182.0340202,
-    "ast_hash": "c462e5b4d780f1ce0573fcb84d70b190",
+    "mtime": 1796489734.059316,
+    "seen": 1796489742.87226,
+    "ast_hash": "ae5b6d517f9cff3e675112fc6e282a9c",
     "semantic_hash": ""
   },
   "projects/final-architecture-full.webp": {
