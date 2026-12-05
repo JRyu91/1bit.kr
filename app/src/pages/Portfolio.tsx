@@ -59,6 +59,16 @@ function Details({project}: {project: Project}) {
           ))}
         </List>
       </VStack>
+      {project.results && (
+        <VStack gap={1}>
+          <Heading level={3}>팀 검증 결과</Heading>
+          <List listStyle="disc" density="compact">
+            {project.results.map(result => (
+              <ListItem key={result} label={<Text>{result}</Text>} />
+            ))}
+          </List>
+        </VStack>
+      )}
       {project.why && <Note title="시작한 이유">{project.why}</Note>}
       {project.troubleshooting?.map(item => (
         <Collapsible key={item.title} defaultIsOpen={false} trigger={<Text weight="bold">{item.title}</Text>}>
