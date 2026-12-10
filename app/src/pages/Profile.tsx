@@ -63,7 +63,7 @@ const credentials = rows([
 
 function PageHeader() {
   const isNarrow = useMediaQuery('(max-width: 768px)');
-  const contact = <Button label="연락처" variant="primary" href="/contact/" />;
+  const contact = <Button label="Contact" variant="primary" href="/contact/" />;
   return (
     <LayoutHeader hasDivider padding={6}>
       <VStack gap={3}>

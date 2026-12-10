@@ -28,13 +28,13 @@ const thumbnail: CSSProperties = {
 const featured = [
   {
     project: projects.find(project => project.id === 'final')!,
-    title: 'Team Eclipse 멀티클라우드 인프라',
+    title: '멀티클라우드 SI 인프라',
     context: '팀 프로젝트 1위',
     work: '팀장을 맡아 AWS와 KT Cloud를 연결하고, Terraform으로 운영·복구 환경을 구성했습니다. 도쿄 장애 시 서울 전환까지 2분 17초를 관측했습니다.',
   },
   {
     project: projects.find(project => project.id === 'personal')!,
-    title: '시간 낭비의 숲',
+    title: '웹게임 운영 인프라',
     context: '개인 프로젝트 우수 사례',
     work: '직접 만든 웹게임을 GKE에 배포하고, 게임 채널을 상시 운영용과 확장용으로 나눴습니다.',
   },
@@ -70,14 +70,14 @@ export default function Home() {
               </Text>
             </VStack>
             <HStack gap={4} vAlign="center" wrap="wrap">
-              <Button label="경력 보기" variant="secondary" href="/profile/" />
-              <Link href="/contact/" style={actionText}>연락처</Link>
+              <Button label="Profile" variant="secondary" href="/profile/" />
+              <Link href="/contact/" style={actionText}>Contact</Link>
             </HStack>
           </VStack>
           <VStack gap={3}>
             <HStack hAlign="between" vAlign="center" wrap="wrap" gap={2}>
               <Heading level={2}>대표 프로젝트</Heading>
-              <Link href="/portfolio/" style={actionText}>전체 프로젝트</Link>
+              <Link href="/portfolio/" style={actionText}>Projects</Link>
             </HStack>
             {featured.map(({project, title, context, work}) => (
               <VStack key={project.id} gap={3}>
