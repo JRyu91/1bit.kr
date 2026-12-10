@@ -1,0 +1,20 @@
+/* 인쇄(Profile의 "PDF로 저장") 전용. 화면 스타일은 컴포넌트·토큰으로만 하고, 여기서는 숨김·용지만 다룬다. */
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm;
+  }
+  /* 다크 모드로 보고 있어도 종이에는 밝은 색으로 */
+  :root {
+    color-scheme: light !important;
+  }
+  nav,
+  [data-print='hide'],
+  .astryx-banner {
+    display: none !important;
+  }
+  section,
+  li {
+    break-inside: avoid;
+  }
+}

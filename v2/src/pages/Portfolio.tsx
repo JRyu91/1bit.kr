@@ -13,8 +13,10 @@ import {List, ListItem} from '@astryxdesign/core/List';
 import {MetadataList, MetadataListItem} from '@astryxdesign/core/MetadataList';
 import {Collapsible} from '@astryxdesign/core/Collapsible';
 import {Divider} from '@astryxdesign/core/Divider';
+import {Icon} from '@astryxdesign/core/Icon';
+import {ArrowDownIcon} from '@heroicons/react/24/outline';
 import {projects, type Project} from '../data/projects';
-import {actionText} from '../text';
+import {actionText, keepDots} from '../text';
 
 // 도면은 흰 바탕 그림이라 다크 모드에서도 흰 판 위에 올린다.
 const cover: CSSProperties = {width: '100%', height: '100%', objectFit: 'contain', backgroundColor: 'var(--color-on-dark)'};
@@ -106,6 +108,8 @@ function Details({project}: {project: Project}) {
 function ProjectArticle({project, onZoom, onSlides}: {project: Project; onZoom: () => void; onSlides: () => void}) {
   // 도면|본문 2열일 때만 도면을 고정한다. 한 열로 쌓이면 고정된 도면이 글을 덮는다(격자 최소 폭 320×2 + 간격).
   const isTwoColumn = useMediaQuery('(min-width: 720px)');
+  // 안드로이드 Chrome은 iframe 안 PDF를 못 띄우고 iOS는 첫 장만 보여서, 터치·좁은 화면에서는 새 탭으로 연다.
+  const opensInTab = useMediaQuery('(pointer: coarse), (max-width: 768px)');
   const details = <Details project={project} />;
   return (
     <VStack id={project.id} as="article" gap={4} style={anchor}>
@@ -118,7 +122,12 @@ function ProjectArticle({project, onZoom, onSlides}: {project: Project; onZoom: 
       </VStack>
       <VStack gap={2}>
         <HStack gap={3} wrap="wrap" vAlign="center">
-          {project.pdf && <Button label="발표자료 보기" variant="primary" onClick={onSlides} />}
+          {project.pdf &&
+            (opensInTab ? (
+              <Button label="발표자료 보기" variant="primary" href={project.pdf} target="_blank" />
+            ) : (
+              <Button label="발표자료 보기" variant="primary" onClick={onSlides} />
+            ))}
           <Button label="아키텍처 확대" variant="secondary" onClick={onZoom} />
         </HStack>
         <HStack gap={3} wrap="wrap" vAlign="center">
@@ -164,6 +173,18 @@ export default function Portfolio() {
                 <Heading level={1} type="display-2">Projects</Heading>
                 <Text as="p" color="secondary">KT Cloud Infra 과정의 팀 프로젝트와 직접 운영한 웹게임을 모았습니다.</Text>
               </VStack>
+              {/* 목차: 다섯 프로젝트의 기간·인원·기여도·역할을 먼저 훑고 원하는 것으로 내려간다. */}
+              <List hasDividers edge="flush" aria-label="프로젝트 목차">
+                {projects.map(project => (
+                  <ListItem
+                    key={project.id}
+                    href={`#${project.id}`}
+                    label={<Text weight="bold">{project.title}</Text>}
+                    description={<Text type="supporting">{keepDots(`${project.period} · ${project.team} · 기여도 ${project.contribution} · ${project.role}`)}</Text>}
+                    endContent={<Icon icon={ArrowDownIcon} size="sm" color="secondary" />}
+                  />
+                ))}
+              </List>
               <VStack gap={8}>
                 {projects.map((project, index) => (
                   <VStack key={project.id} gap={8}>

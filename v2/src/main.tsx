@@ -2,6 +2,7 @@ import {StrictMode, Suspense, lazy, useState} from 'react';
 import {createRoot} from 'react-dom/client';
 import '@astryxdesign/core/reset.css';
 import '@astryxdesign/core/astryx.css';
+import './print.css';
 import {Theme} from '@astryxdesign/core/theme';
 import {themes, defaultThemeSlug} from './astryx-themes';
 import Shell, {type Mode} from './Shell';
