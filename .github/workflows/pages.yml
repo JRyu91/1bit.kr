@@ -2,6 +2,7 @@ name: Deploy Pages
 
 # app/(Vite + React + Astryx)를 빌드해 GitHub Pages 로 배포한다.
 # /game/ 진입 페이지와 CNAME 은 저장소 루트의 것을 그대로 얹는다.
+# v2/(v2.0 미리보기)는 /v20/ 아래에 같이 배포한다. 발표자료·도면 등 공용 자원은 루트 것을 쓴다.
 on:
   push:
     branches: [main]
@@ -28,7 +29,9 @@ jobs:
         with:
           node-version: 24
           cache: npm
-          cache-dependency-path: app/package-lock.json
+          cache-dependency-path: |
+            app/package-lock.json
+            v2/package-lock.json
       - name: Test game logic
         run: |
           node quiz/engine.test.cjs
@@ -40,10 +43,16 @@ jobs:
         run: |
           npm ci
           npm run build
+      - name: Build v2 preview
+        working-directory: v2
+        run: |
+          npm ci
+          npm run build
       - name: Assemble site
         run: |
           cp -r game app/dist/game
           cp CNAME app/dist/CNAME
+          cp -r v2/dist app/dist/v20
           # 저장소에만 보관하고 공개하지 않던 파일
           rm -f app/dist/projects/legacy-pages.zip
           rm -f app/dist/assets/flex.* app/dist/assets/wave.* app/dist/assets/thumbsup.*
@@ -51,6 +60,8 @@ jobs:
           test -f app/dist/quiz/questions.json
           test -f app/dist/profile/portrait.jpeg
           test -f app/dist/game/index.html
+          test -f app/dist/v20/index.html
+          test -f app/dist/v20/profile/index.html
       - uses: actions/upload-pages-artifact@v3
         with:
           path: app/dist
