@@ -17,6 +17,7 @@ import {Icon} from '@astryxdesign/core/Icon';
 import {ArrowDownIcon} from '@heroicons/react/24/outline';
 import {projects, type Project} from '../data/projects';
 import {actionText, keepDots} from '../text';
+import {SiteFooter} from '../Shell';
 
 // 도면은 흰 바탕 그림이라 다크 모드에서도 흰 판 위에 올린다.
 const cover: CSSProperties = {width: '100%', height: '100%', objectFit: 'contain', backgroundColor: 'var(--color-on-dark)'};
@@ -24,6 +25,15 @@ const frame: CSSProperties = {width: '100%', height: '72dvh', border: 0, display
 // 해시로 들어올 때 sticky 상단 바에 제목이 가리지 않게 한다.
 // --_app-shell-header-height 는 AppShell 이 상단 바를 재서 넣는 내부 변수라 Astryx 올릴 때 이름이 그대로인지 확인할 것.
 const stickyFigure: CSSProperties = {position: 'sticky', top: 'calc(var(--_app-shell-header-height, 0px) + var(--spacing-4))', alignSelf: 'start'};
+// 시연 영상은 30~50MB라 모바일 데이터 안내용으로 용량을 같이 적는다(projects.ts는 그대로 둔다).
+const videoSize: Record<string, string> = {
+  '/projects/eclipse/terraform.mp4': '42MB',
+  '/projects/eclipse/network-dr.mp4': '42MB',
+  '/projects/eclipse/gitops.mp4': '44MB',
+  '/projects/eclipse/service-ai.mp4': '38MB',
+  '/projects/eclipse/backend-api.mp4': '31MB',
+  '/projects/eclipse/observability.mp4': '47MB',
+};
 const anchor: CSSProperties = {scrollMarginTop: 'calc(var(--_app-shell-header-height, 0px) + var(--spacing-4))'};
 
 function Note({title, children}: {title: string; children: string}) {
@@ -101,7 +111,7 @@ function Details({project}: {project: Project}) {
           <Heading level={3}>시연 영상</Heading>
           <HStack gap={3} wrap="wrap">
             {project.demos.map(demo => (
-              <Link key={demo.href} href={demo.href} target="_blank" rel="noopener">{demo.label}</Link>
+              <Link key={demo.href} href={demo.href} target="_blank" rel="noopener">{videoSize[demo.href] ? `${demo.label} (${videoSize[demo.href]})` : demo.label}</Link>
             ))}
           </HStack>
         </VStack>
@@ -169,13 +179,14 @@ export default function Portfolio() {
       <Layout
         height="auto"
         contentWidth={1100}
+        footer={<SiteFooter />}
         content={
           // 도면 sticky가 페이지 스크롤을 따라가도록 본문 영역 자체 스크롤을 끈다.
           <LayoutContent padding={6} isScrollable={false}>
             <VStack gap={8}>
               <VStack gap={2} paddingBlock={4}>
                 <Heading level={1} type="display-2">Projects</Heading>
-                <Text as="p" color="secondary">KT Cloud Infra 과정의 팀 프로젝트와 직접 운영한 웹게임을 모았습니다.</Text>
+                <Text as="p" color="secondary">KT Cloud Infra 과정에서 진행한 팀 프로젝트 4개와 개인 프로젝트 1개입니다.</Text>
               </VStack>
               {/* 목차: 다섯 프로젝트의 기간·인원·기여도·역할을 먼저 훑고 원하는 것으로 내려간다. */}
               <List hasDividers edge="flush" aria-label="프로젝트 목차">

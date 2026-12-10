@@ -14,6 +14,7 @@ import {projects} from '../data/projects';
 import {career, credentials, EMAIL, results, skillLine, skills} from '../data/profile';
 import {page} from '../paths';
 import {actionText, keepDots} from '../text';
+import {SiteFooter} from '../Shell';
 
 // 캐릭터 이미지는 투명 여백을 잘라 둔 102×221. 높이만 정하면 폭은 비율로 따라온다.
 const character: CSSProperties = {display: 'block', width: 'auto', imageRendering: 'pixelated'};
@@ -40,6 +41,7 @@ const featured = [
     title: '멀티클라우드 SI 인프라',
     context: '팀 프로젝트 1위 · 팀장·PM',
     work: 'AWS 도쿄 EKS와 KT Cloud DB를 IPsec VPN으로 잇고, 장애 시 서울로 전환합니다.',
+    caption: '팀 검증 결과',
     stats: [
       {value: '2분 17초', label: '리전 전환', note: final.results![0]},
       {value: '3.3초', label: '데이터 손실', note: final.results![1]},
@@ -51,6 +53,7 @@ const featured = [
     title: '웹게임 운영 인프라',
     context: '개인 프로젝트 우수 사례 · 1인 · 운영 중',
     work: '직접 만든 웹게임을 GKE에서 운영합니다.',
+    caption: '핵심 구성',
     stats: [
       {value: 'Spot', label: '확장 노드풀', note: personal.duties[1]},
       {value: 'KEDA', label: '자동 확장', note: personal.duties[1]},
@@ -92,6 +95,7 @@ export default function Home() {
     <Layout
       height="auto"
       contentWidth={960}
+      footer={<SiteFooter />}
       content={
         <LayoutContent padding={6} isScrollable={false}>
           <VStack gap={narrow ? 8 : 10}>
@@ -180,7 +184,7 @@ export default function Home() {
                 <Heading level={2}>대표 프로젝트</Heading>
                 <Link href={page('portfolio')} style={actionText}>Projects</Link>
               </HStack>
-              {featured.map(({project, title, context, work, stats}) => (
+              {featured.map(({project, title, context, work, caption, stats}) => (
                 <VStack key={project.id} gap={3}>
                   <Divider />
                   <HStack gap={narrow ? 3 : 6} vAlign="start">
@@ -192,6 +196,7 @@ export default function Home() {
                         </Heading>
                         <Text as="p" type="supporting" textWrap="pretty">{keepDots(work)}</Text>
                       </VStack>
+                      <Text type="supporting" weight="bold">{caption}</Text>
                       <HStack gap={narrow ? 3 : 8} wrap="wrap" paddingBlock={2}>
                         {stats.map(stat => (
                           <VStack key={stat.label} gap={0}>
