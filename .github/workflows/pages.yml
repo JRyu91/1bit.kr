@@ -17,12 +17,11 @@ concurrency:
   group: pages
   cancel-in-progress: false
 
+# 업로드와 배포를 한 잡에서 하면 deploy-pages가 방금 올린 아티팩트를 못 찾는 경우가 있어(Found 0 artifact)
+# 공식 템플릿처럼 build → deploy 두 잡으로 나눈다. 한 잡일 때 재실행하면 아티팩트가 두 개가 돼 또 실패한다.
 jobs:
-  deploy:
+  build:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -65,5 +64,13 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: app/dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
       - id: deploy
         uses: actions/deploy-pages@v4
