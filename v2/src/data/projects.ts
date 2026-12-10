@@ -41,7 +41,7 @@ const raw: Project[] = [
     contribution: '35%',
     achievements: ['최종 프로젝트 1위'],
     pdf: '/projects/eclipse/slides.pdf',
-    size: '5.2MB',
+    size: '5.3MB',
     pptx: '/projects/eclipse/slides.pptx',
     demos: [
       {label: 'Terraform 인프라 구축', href: '/projects/eclipse/terraform.mp4'},

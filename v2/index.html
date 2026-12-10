@@ -6,6 +6,11 @@
 <link rel="icon" type="image/png" href="/assets/bow.png">
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- 글씨체(Noto Sans KR)는 그대로, 받는 방식만 바꿈: CSS @import 체인이 첫 화면과 스크립트를 막아서 비차단 link로 -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@100..900&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@100..900&display=swap"></noscript>
 <title>유준형 · Cloud Infra Engineer</title>
 <meta name="description" content="광통신 장비 검증·기술지원 9년 2개월, AWS·GCP·KT Cloud 인프라 프로젝트 5개.">
 <link rel="canonical" href="https://1bit.kr/">
@@ -22,6 +27,10 @@
 </head>
 <body>
 <div id="root"></div>
-<script type="module" src="/src/main.tsx"></script>
+<script type="module">
+import {mount} from '/src/main.tsx';
+import Page from '/src/pages/Home.tsx';
+mount(Page, '');
+</script>
 </body>
 </html>

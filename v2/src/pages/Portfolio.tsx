@@ -26,14 +26,14 @@ const frame: CSSProperties = {width: '100%', height: '72dvh', border: 0, display
 // 해시로 들어올 때 sticky 상단 바에 제목이 가리지 않게 한다.
 // --_app-shell-header-height 는 AppShell 이 상단 바를 재서 넣는 내부 변수라 Astryx 올릴 때 이름이 그대로인지 확인할 것.
 const stickyFigure: CSSProperties = {position: 'sticky', top: 'calc(var(--_app-shell-header-height, 0px) + var(--spacing-4))', alignSelf: 'start'};
-// 시연 영상은 30~50MB라 모바일 데이터 안내용으로 용량을 같이 적는다(projects.ts는 그대로 둔다).
+// 시연 영상은 30~50MB라 모바일 데이터 안내용으로 용량을 같이 적는다(projects.ts는 그대로 둔다). PDF 표기와 같은 십진 MB.
 const videoSize: Record<string, string> = {
-  '/projects/eclipse/terraform.mp4': '42MB',
-  '/projects/eclipse/network-dr.mp4': '42MB',
-  '/projects/eclipse/gitops.mp4': '44MB',
-  '/projects/eclipse/service-ai.mp4': '38MB',
-  '/projects/eclipse/backend-api.mp4': '31MB',
-  '/projects/eclipse/observability.mp4': '47MB',
+  '/projects/eclipse/terraform.mp4': '44MB',
+  '/projects/eclipse/network-dr.mp4': '44MB',
+  '/projects/eclipse/gitops.mp4': '46MB',
+  '/projects/eclipse/service-ai.mp4': '39MB',
+  '/projects/eclipse/backend-api.mp4': '33MB',
+  '/projects/eclipse/observability.mp4': '49MB',
 };
 const anchor: CSSProperties = {scrollMarginTop: 'calc(var(--_app-shell-header-height, 0px) + var(--spacing-4))'};
 
@@ -167,11 +167,11 @@ function ProjectArticle({project, onZoom, onSlides}: {project: Project; onZoom: 
         <HStack gap={3} wrap="wrap" vAlign="center">
           {project.pdf &&
             (opensInTab ? (
-              <Button label="발표자료 보기" variant="primary" href={project.pdf} target="_blank" />
+              <Button label={`${project.title} 발표자료 보기`} variant="primary" href={project.pdf} target="_blank">발표자료 보기</Button>
             ) : (
-              <Button label="발표자료 보기" variant="primary" onClick={onSlides} />
+              <Button label={`${project.title} 발표자료 보기`} variant="primary" onClick={onSlides}>발표자료 보기</Button>
             ))}
-          <Button label="아키텍처 확대" variant="secondary" onClick={onZoom} />
+          <Button label={`${project.title} 아키텍처 확대`} variant="secondary" onClick={onZoom}>아키텍처 확대</Button>
         </HStack>
         <HStack gap={3} wrap="wrap" vAlign="center">
           {project.pdf && <Link href={project.pdf} download style={actionText}>PDF 받기 ({project.size})</Link>}
@@ -184,7 +184,8 @@ function ProjectArticle({project, onZoom, onSlides}: {project: Project; onZoom: 
         <VStack style={isTwoColumn ? stickyFigure : undefined}>
           <ClickableCard label={`${project.title} 아키텍처 확대`} padding={0} onClick={onZoom}>
             <AspectRatio ratio={3 / 2}>
-              <img style={cover} src={project.image} alt={project.alt} loading="lazy" />
+              {/* 첫 프로젝트 도면은 데스크톱 첫 화면의 가장 큰 요소(LCP)라 바로 받는다. */}
+              <img style={cover} src={project.image} alt={project.alt} {...(project.id === projects[0].id ? {fetchPriority: 'high' as const} : {loading: 'lazy' as const})} />
             </AspectRatio>
           </ClickableCard>
         </VStack>
@@ -250,7 +251,7 @@ export default function Portfolio() {
         />
       )}
 
-      <Dialog isOpen={slides !== null} onOpenChange={isOpen => !isOpen && setSlides(null)} width={1100} maxHeight="94dvh">
+      <Dialog isOpen={slides !== null} onOpenChange={isOpen => !isOpen && setSlides(null)} width={1100} maxHeight="94dvh" aria-label={slides ? `${slides.title} 발표자료` : undefined}>
         {slides?.pdf && (
           <Layout
             header={
