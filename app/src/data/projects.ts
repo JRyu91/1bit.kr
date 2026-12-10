@@ -25,7 +25,6 @@ export type Project = {
   troubleshooting?: {title: string; text: string}[];
   why?: string;
   lessons?: string;
-  compact?: boolean;
   techNote?: string;
   tech: string[];
   service?: {label: string; href: string};
@@ -183,7 +182,6 @@ const raw: Project[] = [
       'Grafana Alert Rule·Contact Point 구성',
     ],
     achievements: ['노드 장애 감지·이메일 알림 동작 검증'],
-    compact: true,
     why: '비용 때문에 리소스를 자주 지우고 다시 만들어야 해서, 모니터링 환경 구축을 Ansible로 자동화했습니다.',
     lessons:
       '서비스가 동작하는 것만큼, 문제가 생겼을 때 원인을 빨리 찾을 수 있는 환경이 중요하다는 걸 배웠습니다. 매번 같은 환경만 만드는 자동화가 맞는지 고민하다가, 2차 프로젝트에서 동적 인벤토리를 적용했습니다.',
