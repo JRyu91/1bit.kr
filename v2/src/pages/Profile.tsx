@@ -13,13 +13,14 @@ import {Link} from '@astryxdesign/core/Link';
 import {ArrowUpRightIcon, PrinterIcon} from '@heroicons/react/24/outline';
 import {projects} from '../data/projects';
 import {awardGroups, career, certs, credentials, results, shortName, skillLine, skills, work, type Cert} from '../data/profile';
-import {page} from '../paths';
+import {img, page} from '../paths';
 import {keepDots} from '../text';
 import {SiteFooter} from '../SiteFooter';
 
 // 라벨 칸 폭을 섹션마다 같게 둬서 값 시작선을 맞춘다.
 const LABEL_WIDTH = 168;
 // 증명사진은 원본 비율(413×531) 그대로 둔다. Avatar는 정사각으로 잘라서 안 쓴다.
+// 96px로 보이는 증명사진은 원본(413×531, 121KB)과 같은 7:9 비율의 294×378 사본(9KB). 인쇄해도 3배 해상도라 선명하다.
 const portrait: CSSProperties = {display: 'block', width: 96, height: 'auto', borderRadius: 'var(--radius-md, 8px)'};
 
 function PageHeader() {
@@ -34,7 +35,7 @@ function PageHeader() {
     <LayoutHeader hasDivider padding={6}>
       <VStack gap={3}>
         <HStack gap={4} vAlign="center" wrap="wrap">
-          <img style={portrait} src="/profile/portrait.jpeg" width={96} height={123} alt="유준형 증명사진" />
+          <img style={portrait} src={img('portrait-294.webp')} width={96} height={123} alt="유준형 증명사진" />
           <StackItem size="fill">
             <VStack gap={1}>
               <Heading level={1}>유준형</Heading>

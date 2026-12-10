@@ -12,7 +12,7 @@ import {MetadataList, MetadataListItem} from '@astryxdesign/core/MetadataList';
 import {InfoTip} from '@astryxdesign/core/InfoTip';
 import {projects} from '../data/projects';
 import {career, credentials, EMAIL, results, shortName, skillLine, skills} from '../data/profile';
-import {page} from '../paths';
+import {img, page} from '../paths';
 import {actionText, keepDots} from '../text';
 import {SiteFooter} from '../SiteFooter';
 
@@ -28,6 +28,9 @@ const thumbnail: CSSProperties = {
   border: '1px solid var(--color-border)',
   borderRadius: 'var(--radius-sm, 6px)',
 };
+
+// 썸네일은 160px로만 보여서 원본 도면(1,400px대, 50~70KB) 대신 320px 사본(5~8KB)을 쓴다.
+const thumbs: Record<string, string> = {final: img('final-architecture-320.webp'), personal: img('personal-architecture-320.webp')};
 
 const byId = (id: string) => projects.find(project => project.id === id)!;
 const final = byId('final');
@@ -217,7 +220,7 @@ export default function Home() {
                       )}
                     </StackItem>
                     <VStack width={narrow ? 88 : 160} style={{flexShrink: 0}}>
-                      <img style={thumbnail} src={project.image} alt={project.alt} loading="lazy" />
+                      <img style={thumbnail} src={thumbs[project.id] ?? project.image} alt={project.alt} loading="lazy" />
                     </VStack>
                   </HStack>
                 </VStack>
