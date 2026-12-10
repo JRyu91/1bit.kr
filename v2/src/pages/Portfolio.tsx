@@ -142,7 +142,6 @@ function ProjectArticle({project, onZoom, onSlides}: {project: Project; onZoom: 
         </HStack>
       </VStack>
       <Grid columns={{minWidth: 320, max: 2}} gap={6}>
-        {!isTwoColumn && details}
         {/* 격자 칸 높이만큼 늘어나지 않게 감싸고, 긴 본문을 읽는 동안 도면이 따라오게 sticky로 둔다. */}
         <VStack style={isTwoColumn ? stickyFigure : undefined}>
           <ClickableCard label={`${project.title} 아키텍처 확대`} padding={0} onClick={onZoom}>
@@ -151,7 +150,7 @@ function ProjectArticle({project, onZoom, onSlides}: {project: Project; onZoom: 
             </AspectRatio>
           </ClickableCard>
         </VStack>
-        {isTwoColumn && details}
+        {details}
       </Grid>
     </VStack>
   );
