@@ -9,6 +9,7 @@ import {Grid} from '@astryxdesign/core/Grid';
 import {Card} from '@astryxdesign/core/Card';
 import {List, ListItem} from '@astryxdesign/core/List';
 import {MetadataList, MetadataListItem} from '@astryxdesign/core/MetadataList';
+import {InfoTip} from '@astryxdesign/core/InfoTip';
 import {projects} from '../data/projects';
 import {career, credentials, EMAIL, results, skillLine, skills} from '../data/profile';
 import {page} from '../paths';
@@ -28,29 +29,32 @@ const thumbnail: CSSProperties = {
 };
 
 const byId = (id: string) => projects.find(project => project.id === id)!;
+const final = byId('final');
+const personal = byId('personal');
 
 // 홈에서는 결과 수치를 먼저 보여 주고, 무엇을 했는지는 한 줄만.
+// 수치마다 측정 조건은 InfoTip으로 단다. 문구는 프로젝트 원문(results·duties)을 그대로 쓴다.
 const featured = [
   {
-    project: byId('final'),
+    project: final,
     title: '멀티클라우드 SI 인프라',
     context: '팀 프로젝트 1위 · 팀장·PM',
     work: 'AWS 도쿄 EKS와 KT Cloud DB를 IPsec VPN으로 잇고, 장애 시 서울로 전환합니다.',
     stats: [
-      {value: '2분 17초', label: '리전 전환'},
-      {value: '3.3초', label: '데이터 손실'},
-      {value: '99.97%', label: '7일 가용성'},
+      {value: '2분 17초', label: '리전 전환', note: final.results![0]},
+      {value: '3.3초', label: '데이터 손실', note: final.results![1]},
+      {value: '99.97%', label: '7일 가용성', note: final.results![3]},
     ],
   },
   {
-    project: byId('personal'),
+    project: personal,
     title: '웹게임 운영 인프라',
     context: '개인 프로젝트 우수 사례 · 1인 · 운영 중',
     work: '직접 만든 웹게임을 GKE에서 운영합니다.',
     stats: [
-      {value: 'Spot', label: '확장 노드풀'},
-      {value: 'KEDA', label: '자동 확장'},
-      {value: 'WIF', label: 'Key-less CI/CD'},
+      {value: 'Spot', label: '확장 노드풀', note: personal.duties[1]},
+      {value: 'KEDA', label: '자동 확장', note: personal.duties[1]},
+      {value: 'WIF', label: 'Key-less CI/CD', note: personal.duties[2]},
     ],
   },
 ];
@@ -191,8 +195,11 @@ export default function Home() {
                       <HStack gap={narrow ? 3 : 8} wrap="wrap" paddingBlock={2}>
                         {stats.map(stat => (
                           <VStack key={stat.label} gap={0}>
-                            <Text type="large" weight="bold">{stat.value}</Text>
-                            <Text type="supporting" color="secondary">{stat.label}</Text>
+                            <HStack gap={1} vAlign="center">
+                              <Text type="supporting" color="secondary">{stat.label}</Text>
+                              <InfoTip size="xsm" label={`${stat.label} 측정 조건`} content={stat.note} />
+                            </HStack>
+                            <Text type="large" weight="semibold" hasTabularNumbers>{stat.value}</Text>
                           </VStack>
                         ))}
                       </HStack>

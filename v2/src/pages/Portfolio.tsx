@@ -54,6 +54,7 @@ function Details({project}: {project: Project}) {
       <Text as="p" textWrap="pretty">
         {project.summary}
       </Text>
+      {project.why && <Note title="시작한 이유">{project.why}</Note>}
       <VStack gap={1}>
         <Heading level={3}>담당 업무</Heading>
         <List listStyle="disc" density="compact">
@@ -72,14 +73,18 @@ function Details({project}: {project: Project}) {
           </List>
         </VStack>
       )}
-      {project.why && <Note title="시작한 이유">{project.why}</Note>}
-      {project.troubleshooting?.map(item => (
-        <Collapsible key={item.title} defaultIsOpen={false} trigger={<Text weight="bold">{item.title}</Text>}>
-          <Text as="p" type="supporting" textWrap="pretty">
-            {item.text}
-          </Text>
-        </Collapsible>
-      ))}
+      {project.troubleshooting && (
+        <VStack gap={1}>
+          <Heading level={3}>트러블슈팅</Heading>
+          {project.troubleshooting.map(item => (
+            <Collapsible key={item.title} defaultIsOpen={false} trigger={<Text weight="bold">{item.title}</Text>}>
+              <Text as="p" type="supporting" textWrap="pretty">
+                {item.text}
+              </Text>
+            </Collapsible>
+          ))}
+        </VStack>
+      )}
       {project.lessons && (
         <Collapsible defaultIsOpen={false} trigger={<Text weight="bold">작업 회고</Text>}>
           <Text as="p" type="supporting" textWrap="pretty">
