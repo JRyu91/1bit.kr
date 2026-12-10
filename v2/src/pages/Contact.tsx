@@ -7,12 +7,13 @@ import {Button} from '@astryxdesign/core/Button';
 import {Icon} from '@astryxdesign/core/Icon';
 import {List, ListItem} from '@astryxdesign/core/List';
 import {ArrowUpRightIcon, CodeBracketIcon, EnvelopeIcon} from '@heroicons/react/24/outline';
+import {EMAIL} from '../data/profile';
+import {SiteFooter} from '../SiteFooter';
 
-const EMAIL = 'ujun5190@gmail.com';
-
+// 설명 줄은 `이름 · note`로 나온다. note에 이름을 또 쓰면 겹친다.
 const links = [
   {name: 'Email', address: EMAIL, note: '채용·협업 문의', href: `mailto:${EMAIL}`, icon: EnvelopeIcon},
-  {name: 'GitHub', address: 'github.com/JRyu91', note: '프로젝트 저장소·코드 보기 · 새 탭', href: 'https://github.com/JRyu91', icon: CodeBracketIcon, target: '_blank', isExternal: true},
+  {name: 'GitHub', address: 'github.com/JRyu91', note: '프로필', href: 'https://github.com/JRyu91', icon: CodeBracketIcon, target: '_blank', isExternal: true},
 ];
 
 export default function Contact() {
@@ -23,11 +24,13 @@ export default function Contact() {
     <Layout
       height="auto"
       contentWidth={864}
+      footer={<SiteFooter />}
       content={
         <LayoutContent padding={6}>
           <VStack gap={6}>
             <VStack gap={2}>
               <Heading level={1}>Contact</Heading>
+              <Text as="p" color="secondary">채용 관련 연락은 이메일로 받습니다.</Text>
             </VStack>
             <List hasDividers edge="flush">
               {links.map(link => (
@@ -47,7 +50,7 @@ export default function Contact() {
               ))}
             </List>
             <HStack gap={3} vAlign="center" wrap="wrap">
-              <Button label={isCopied ? '복사했어요' : '이메일 복사'} clickAction={async () => setFailed(!(await copy(EMAIL)))} />
+              <Button label={isCopied ? '복사했습니다' : '이메일 복사'} clickAction={async () => setFailed(!(await copy(EMAIL)))} />
               {failed && (
                 <Text type="supporting" as="p" role="status">
                   복사하지 못했습니다. 위 이메일 주소를 선택해 복사해 주세요.

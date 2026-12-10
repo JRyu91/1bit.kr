@@ -29,7 +29,10 @@ export const results = rows([
 // 기술마다 어느 프로젝트에서 썼는지(근거)를 같이 둔다. Profile은 한 줄로 이어 붙여 보여 준다.
 export type Skill = {name: string; where?: string};
 export const skills: {area: string; items: Skill[]}[] = [
-  {area: 'Cloud', items: [{name: 'AWS', where: '1·2차, 최종'}, {name: 'GCP', where: '개인·해커톤'}, {name: 'OpenStack', where: '2차'}]},
+  {
+    area: 'Cloud',
+    items: [{name: 'AWS', where: '1·2차, 최종'}, {name: 'GCP', where: '개인·해커톤'}, {name: 'KT Cloud', where: '최종'}, {name: 'OpenStack', where: '2차'}],
+  },
   {
     area: 'Container',
     items: [{name: 'Docker·Docker Swarm', where: '1차'}, {name: 'Kubernetes', where: 'kubeadm 구축 2차, GKE 운영 개인, EKS 설계 최종'}],
@@ -45,24 +48,35 @@ export const skills: {area: string; items: Skill[]}[] = [
 ];
 export const skillLine = (items: Skill[]) => keepDots(items.map(skill => (skill.where ? `${skill.name} (${skill.where})` : skill.name)).join(', '));
 
-// 수상·교육은 키-값이 아니라 목록이라 List로 보여 준다.
-export const awards = rows([
+// 수상·교육은 키-값이 아니라 목록이라 List로 보여 준다. 수상과 교육·수료를 소그룹으로 나눈다.
+const prizes = rows([
   ['KT Cloud Infra 과정 최종 프로젝트 1위', 'Team Eclipse · 6인 팀 팀장·PM'],
   ['KT Cloud Infra 과정 해커톤 1위', 'Partnerhub Cloud · 7인 팀 팀장·PM'],
   ['개인 프로젝트 우수 사례 선정·발표', 'KT Cloud Infra 과정 · 시간 낭비의 숲 웹게임 운영 인프라'],
+]);
+const training = rows([
   ['KT Cloud Infra 과정 (국비 직업훈련)', '2026.05.12~2026.12.03 수료 · 우수 훈련생 선정'],
   ['ISO 45001 내부심사원 교육', '2022.09 · 한국경영기술센터'],
 ]);
+export const awardGroups = [
+  {title: '수상', items: prizes},
+  {title: '교육·수료', items: training},
+];
 
 // 증서가 있는 항목만 버튼을 단다. 팝업은 이미지(안드로이드 Chrome은 iframe PDF를 못 띄움), 원본 PDF는 캡션 링크로.
 export type Cert = {button: string; image: string; pdf: string};
 export const certs: Record<string, Cert> = {
-  [awards[0][0]]: {button: '상장', image: '/profile/certs/final-award.webp', pdf: '/profile/certs/final-award.pdf'},
-  [awards[3][0]]: {button: '우수 훈련생 수료증', image: '/profile/certs/excellence.webp', pdf: '/profile/certs/excellence.pdf'},
+  [prizes[0][0]]: {button: '상장', image: '/profile/certs/final-award.webp', pdf: '/profile/certs/final-award.pdf'},
+  [training[0][0]]: {button: '우수 훈련생 수료증', image: '/profile/certs/excellence.webp', pdf: '/profile/certs/excellence.pdf'},
 };
 
+// 라벨 칸은 좁아서 시험 코드만 두고 정식 명칭은 값 쪽에 쓴다(검색 키워드는 둘 다 남는다).
+// 시험 코드가 하이픈에서 줄이 갈리지 않게 하이픈 뒤에 WORD JOINER(U+2060)를 둔다.
 export const credentials = rows([
-  ['한성대학교 컴퓨터공학과', '2009~2026 · 학사과정 · 2026.08 졸업'],
+  ['한성대학교 컴퓨터공학과', '2009~2026 · 학사 · 2026.08 졸업'],
   ['정보처리기사', '2026.06 취득'],
-  ['AWS SAA-C03', '준비 중'],
+  ['AWS SAA-\u2060C03', 'Solutions Architect – Associate · 준비 중'],
 ]);
+
+// 과정 프로젝트의 짧은 이름. 위 '사용 기술'의 근거 표기(1·2차, 개인, 최종 등)와 같은 말을 쓴다.
+export const shortName: Record<string, string> = {bluebell: '1차', endive: '2차', hackathon: '해커톤', personal: '개인', final: '최종'};

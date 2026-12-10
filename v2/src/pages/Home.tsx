@@ -11,10 +11,10 @@ import {List, ListItem} from '@astryxdesign/core/List';
 import {MetadataList, MetadataListItem} from '@astryxdesign/core/MetadataList';
 import {InfoTip} from '@astryxdesign/core/InfoTip';
 import {projects} from '../data/projects';
-import {career, credentials, EMAIL, results, skillLine, skills} from '../data/profile';
+import {career, credentials, EMAIL, results, shortName, skillLine, skills} from '../data/profile';
 import {page} from '../paths';
 import {actionText, keepDots} from '../text';
-import {SiteFooter} from '../Shell';
+import {SiteFooter} from '../SiteFooter';
 
 // 캐릭터 이미지는 투명 여백을 잘라 둔 102×221. 높이만 정하면 폭은 비율로 따라온다.
 const character: CSSProperties = {display: 'block', width: 'auto', imageRendering: 'pixelated'};
@@ -33,19 +33,19 @@ const byId = (id: string) => projects.find(project => project.id === id)!;
 const final = byId('final');
 const personal = byId('personal');
 
-// 홈에서는 결과 수치를 먼저 보여 주고, 무엇을 했는지는 한 줄만.
-// 수치마다 측정 조건은 InfoTip으로 단다. 문구는 프로젝트 원문(results·duties)을 그대로 쓴다.
+// 홈에서는 결과를 먼저 보여 주고, 무엇을 했는지는 한 줄만. 팀 수치와 내 담당(role)을 같이 둬서 소유가 섞이지 않게 한다.
+// 수치마다 측정 조건은 InfoTip으로 단다. 문구는 프로젝트 원문(results·role·troubleshooting)을 그대로 쓴다.
 const featured = [
   {
     project: final,
     title: '멀티클라우드 SI 인프라',
-    context: '팀 프로젝트 1위 · 팀장·PM',
+    context: '팀 프로젝트 1위 · 6인 팀',
     work: 'AWS 도쿄 EKS와 KT Cloud DB를 IPsec VPN으로 잇고, 장애 시 서울로 전환합니다.',
     caption: '팀 검증 결과',
     stats: [
-      {value: '2분 17초', label: '리전 전환', note: final.results![0]},
-      {value: '3.3초', label: '데이터 손실', note: final.results![1]},
-      {value: '99.97%', label: '7일 가용성', note: final.results![3]},
+      {value: '2분 17초', label: '리전 전환', note: `${final.results![0]} · 발표자료 11쪽`},
+      {value: '3.3초', label: '데이터 손실', note: `${final.results![1]} · 발표자료 11쪽`},
+      {value: '99.97%', label: '7일 가용성', note: `${final.results![3]} · 발표자료 19쪽`},
     ],
   },
   {
@@ -53,18 +53,13 @@ const featured = [
     title: '웹게임 운영 인프라',
     context: '개인 프로젝트 우수 사례 · 1인 · 운영 중',
     work: '직접 만든 웹게임을 GKE에서 운영합니다.',
-    caption: '핵심 구성',
-    stats: [
-      {value: 'Spot', label: '확장 노드풀', note: personal.duties[1]},
-      {value: 'KEDA', label: '자동 확장', note: personal.duties[1]},
-      {value: 'WIF', label: 'Key-less CI/CD', note: personal.duties[2]},
-    ],
+    caption: '운영 중 해결한 문제',
+    issues: personal.troubleshooting!.map(item => item.title),
   },
 ];
 const others = ['hackathon', 'endive', 'bluebell'].map(byId);
 // 과정 프로젝트를 진행 순서(1차 → 최종)로. 짧은 이름은 기술 근거 표기(1·2차, 개인, 최종)와 맞춘다.
 const course = [...projects].reverse();
-const shortName: Record<string, string> = {bluebell: '1차', endive: '2차', hackathon: '해커톤', personal: '개인', final: '최종'};
 
 export default function Home() {
   const narrow = useMediaQuery('(max-width: 600px)');
@@ -184,7 +179,7 @@ export default function Home() {
                 <Heading level={2}>대표 프로젝트</Heading>
                 <Link href={page('portfolio')} style={actionText}>Projects</Link>
               </HStack>
-              {featured.map(({project, title, context, work, caption, stats}) => (
+              {featured.map(({project, title, context, work, caption, stats, issues}) => (
                 <VStack key={project.id} gap={3}>
                   <Divider />
                   <HStack gap={narrow ? 3 : 6} vAlign="start">
@@ -195,19 +190,31 @@ export default function Home() {
                           <Link href={`${page('portfolio')}#${project.id}`} type="inherit">{title}</Link>
                         </Heading>
                         <Text as="p" type="supporting" textWrap="pretty">{keepDots(work)}</Text>
+                        <Text type="supporting">
+                          <Text type="supporting" weight="bold">내 담당</Text> {keepDots(project.role)}
+                        </Text>
                       </VStack>
                       <Text type="supporting" weight="bold">{caption}</Text>
-                      <HStack gap={narrow ? 3 : 8} wrap="wrap" paddingBlock={2}>
-                        {stats.map(stat => (
-                          <VStack key={stat.label} gap={0}>
-                            <HStack gap={1} vAlign="center">
-                              <Text type="supporting" color="secondary">{stat.label}</Text>
-                              <InfoTip size="xsm" label={`${stat.label} 측정 조건`} content={stat.note} />
-                            </HStack>
-                            <Text type="large" weight="semibold" hasTabularNumbers>{stat.value}</Text>
-                          </VStack>
-                        ))}
-                      </HStack>
+                      {issues && (
+                        <List listStyle="disc" density="compact">
+                          {issues.map(issue => (
+                            <ListItem key={issue} label={<Text type="supporting">{issue}</Text>} />
+                          ))}
+                        </List>
+                      )}
+                      {stats && (
+                        <HStack gap={narrow ? 3 : 8} wrap="wrap" paddingBlock={2}>
+                          {stats.map(stat => (
+                            <VStack key={stat.label} gap={0}>
+                              <HStack gap={1} vAlign="center">
+                                <Text type="supporting" color="secondary">{stat.label}</Text>
+                                <InfoTip size="xsm" label={`${stat.label} 측정 조건`} content={stat.note} />
+                              </HStack>
+                              <Text type="large" weight="semibold" hasTabularNumbers>{stat.value}</Text>
+                            </VStack>
+                          ))}
+                        </HStack>
+                      )}
                     </StackItem>
                     <VStack width={narrow ? 88 : 160} style={{flexShrink: 0}}>
                       <img style={thumbnail} src={project.image} alt={project.alt} loading="lazy" />
@@ -244,7 +251,7 @@ export default function Home() {
               <Text as="p" color="secondary">채용 관련 연락은 이메일로 받습니다.</Text>
               <HStack gap={3} vAlign="center" wrap="wrap">
                 <Text weight="bold" wordBreak="break-all">{EMAIL}</Text>
-                <Button label={isCopied ? '복사했어요' : '이메일 복사'} size="sm" clickAction={async () => void (await copy(EMAIL))} />
+                <Button label={isCopied ? '복사했습니다' : '이메일 복사'} size="sm" clickAction={async () => void (await copy(EMAIL))} />
                 <Link href={page('contact')} style={actionText}>Contact</Link>
               </HStack>
             </VStack>

@@ -16,8 +16,9 @@ import {Divider} from '@astryxdesign/core/Divider';
 import {Icon} from '@astryxdesign/core/Icon';
 import {ArrowDownIcon} from '@heroicons/react/24/outline';
 import {projects, type Project} from '../data/projects';
+import {shortName} from '../data/profile';
 import {actionText, keepDots} from '../text';
-import {SiteFooter} from '../Shell';
+import {SiteFooter} from '../SiteFooter';
 
 // 도면은 흰 바탕 그림이라 다크 모드에서도 흰 판 위에 올린다.
 const cover: CSSProperties = {width: '100%', height: '100%', objectFit: 'contain', backgroundColor: 'var(--color-on-dark)'};
@@ -35,6 +36,12 @@ const videoSize: Record<string, string> = {
   '/projects/eclipse/observability.mp4': '47MB',
 };
 const anchor: CSSProperties = {scrollMarginTop: 'calc(var(--_app-shell-header-height, 0px) + var(--spacing-4))'};
+
+// 과정 안 호칭(1차·2차·해커톤·개인·최종). Profile 기술 근거 표기와 같은 말을 써서 서로 찾아볼 수 있게 한다.
+const courseLabel = (project: Project) => (project.id === 'hackathon' ? '해커톤' : `${shortName[project.id]} 프로젝트`);
+
+// 팀 검증 결과마다 근거가 실린 발표자료 쪽(results 순서). 수치를 본 사람이 원문을 바로 열어 볼 수 있게 한다.
+const resultSlides: Record<string, number[]> = {final: [11, 11, 11, 19, 19]};
 
 function Note({title, children}: {title: string; children: string}) {
   return (
@@ -77,9 +84,25 @@ function Details({project}: {project: Project}) {
         <VStack gap={1}>
           <Heading level={3}>팀 검증 결과</Heading>
           <List listStyle="disc" density="compact">
-            {project.results.map(result => (
-              <ListItem key={result} label={<Text>{result}</Text>} />
-            ))}
+            {project.results.map((result, index) => {
+              const slide = resultSlides[project.id]?.[index];
+              return (
+                <ListItem
+                  key={result}
+                  label={
+                    <Text>
+                      {result}
+                      {slide && project.pdf && (
+                        <>
+                          {' '}
+                          <Link href={`${project.pdf}#page=${slide}`} target="_blank" rel="noopener">{`발표자료 ${slide}쪽`}</Link>
+                        </>
+                      )}
+                    </Text>
+                  }
+                />
+              );
+            })}
           </List>
         </VStack>
       )}
@@ -87,7 +110,8 @@ function Details({project}: {project: Project}) {
         <VStack gap={1}>
           <Heading level={3}>트러블슈팅</Heading>
           {project.troubleshooting.map(item => (
-            <Collapsible key={item.title} defaultIsOpen={false} trigger={<Text weight="bold">{item.title}</Text>}>
+            // 운영 중 장애 대응이 가장 강한 근거라 펼쳐 둔다.
+            <Collapsible key={item.title} defaultIsOpen trigger={<Text weight="bold">{item.title}</Text>}>
               <Text as="p" type="supporting" textWrap="pretty">
                 {item.text}
               </Text>
@@ -126,11 +150,15 @@ function ProjectArticle({project, onZoom, onSlides}: {project: Project; onZoom: 
   // 안드로이드 Chrome은 iframe 안 PDF를 못 띄우고 iOS는 첫 장만 보여서, 터치·좁은 화면에서는 새 탭으로 연다.
   const opensInTab = useMediaQuery('(pointer: coarse), (max-width: 768px)');
   const details = <Details project={project} />;
+  const label = courseLabel(project);
+  const achievements = project.achievements ?? [];
+  // 성과 문구에 호칭이 이미 들어 있으면(최종 프로젝트 1위 등) 다시 붙이지 않는다.
+  const eyebrow = achievements.some(text => text.includes(label)) ? achievements : [label, ...achievements];
   return (
     <VStack id={project.id} as="article" gap={4} style={anchor}>
       <VStack gap={1}>
         <Text type="supporting" color="accent">
-          {project.achievements?.join(' · ') ?? (project.category === 'personal' ? '개인 프로젝트' : '팀 프로젝트')}
+          {eyebrow.join(' · ')}
         </Text>
         <Heading level={2}>{project.title}</Heading>
         <Text as="p" color="secondary">{project.role}</Text>
@@ -148,7 +176,7 @@ function ProjectArticle({project, onZoom, onSlides}: {project: Project; onZoom: 
         <HStack gap={3} wrap="wrap" vAlign="center">
           {project.pdf && <Link href={project.pdf} download style={actionText}>PDF 받기 ({project.size})</Link>}
           {project.pptx && <Link href={project.pptx} download style={actionText}>PPTX 받기</Link>}
-          {project.service && <Link href={project.service.href} style={actionText}>{project.service.label}</Link>}
+          {project.service && <Link href={project.service.href} style={actionText}>{`${project.service.label} (가입 후 플레이)`}</Link>}
         </HStack>
       </VStack>
       <Grid columns={{minWidth: 320, max: 2}} gap={6}>
@@ -186,7 +214,7 @@ export default function Portfolio() {
             <VStack gap={8}>
               <VStack gap={2} paddingBlock={4}>
                 <Heading level={1} type="display-2">Projects</Heading>
-                <Text as="p" color="secondary">KT Cloud Infra 과정에서 진행한 팀 프로젝트 4개와 개인 프로젝트 1개입니다.</Text>
+                <Text as="p" color="secondary">KT Cloud Infra 과정에서 진행한 팀 프로젝트 4개와 개인 프로젝트 1개입니다. 프로젝트마다 담당 업무와 팀 검증 결과를 나눠 적었습니다.</Text>
               </VStack>
               {/* 목차: 다섯 프로젝트의 기간·인원·기여도·역할을 먼저 훑고 원하는 것으로 내려간다. */}
               <List hasDividers edge="flush" aria-label="프로젝트 목차">
@@ -195,7 +223,7 @@ export default function Portfolio() {
                     key={project.id}
                     href={`#${project.id}`}
                     label={<Text weight="bold">{project.title}</Text>}
-                    description={<Text type="supporting">{keepDots(`${project.period} · ${project.team} · 기여도 ${project.contribution} · ${project.role}`)}</Text>}
+                    description={<Text type="supporting">{keepDots(`${courseLabel(project)} · ${project.period} · ${project.team} · 기여도 ${project.contribution} · ${project.role}`)}</Text>}
                     endContent={<Icon icon={ArrowDownIcon} size="sm" color="secondary" />}
                   />
                 ))}

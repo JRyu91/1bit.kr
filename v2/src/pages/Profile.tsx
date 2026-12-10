@@ -12,9 +12,10 @@ import {Lightbox} from '@astryxdesign/core/Lightbox';
 import {Link} from '@astryxdesign/core/Link';
 import {ArrowUpRightIcon, PrinterIcon} from '@heroicons/react/24/outline';
 import {projects} from '../data/projects';
-import {awards, career, certs, credentials, results, skillLine, skills, work, type Cert} from '../data/profile';
+import {awardGroups, career, certs, credentials, results, shortName, skillLine, skills, work, type Cert} from '../data/profile';
 import {page} from '../paths';
 import {keepDots} from '../text';
+import {SiteFooter} from '../SiteFooter';
 
 // 라벨 칸 폭을 섹션마다 같게 둬서 값 시작선을 맞춘다.
 const LABEL_WIDTH = 168;
@@ -82,6 +83,7 @@ export default function Profile() {
       <Layout
         height="auto"
         contentWidth={864}
+        footer={<SiteFooter />}
         defaultHasDividers
         header={<PageHeader />}
         content={
@@ -121,17 +123,24 @@ export default function Profile() {
               </Section>
               <Section paddingBlock={5} paddingInline={6}>
                 <VStack gap={4}>
-                  <Heading level={2}>클라우드 프로젝트</Heading>
+                  <HStack gap={2} vAlign="center" wrap="wrap">
+                    <Heading level={2}>클라우드 프로젝트</Heading>
+                    <Text type="supporting">{projects.length}개</Text>
+                  </HStack>
                   <List hasDividers edge="flush">
                     {projects.map(project => (
                       <ListItem
                         key={project.id}
                         href={`${page('portfolio')}#${project.id}`}
                         label={
-                          <HStack gap={2} vAlign="center" wrap="wrap">
-                            <Text weight="bold">{project.title}</Text>
-                            <Text type="supporting">{project.period}</Text>
-                          </HStack>
+                          // 짧은 이름은 제목 위 한 줄로 둔다. 같은 줄에 두면 폭에 따라 줄이 갈려 항목마다 모양이 달라진다.
+                          <VStack gap={0.5}>
+                            <Text type="supporting" weight="bold">{shortName[project.id]}</Text>
+                            <HStack gap={2} vAlign="center" wrap="wrap">
+                              <Text weight="bold">{project.title}</Text>
+                              <Text type="supporting">{project.period}</Text>
+                            </HStack>
+                          </VStack>
                         }
                         description={<Text type="supporting">{keepDots(`${project.role} · ${project.team} · 기여도 ${project.contribution}`)}</Text>}
                         endContent={<Icon icon={ArrowUpRightIcon} size="sm" color="secondary" />}
@@ -144,22 +153,27 @@ export default function Profile() {
               <Section paddingBlock={5} paddingInline={6}>
                 <VStack gap={4}>
                   <Heading level={2}>수상·교육</Heading>
-                  <List hasDividers edge="flush">
-                    {awards.map(([label, value]) => (
-                      <ListItem
-                        key={label}
-                        label={<Text weight="bold">{label}</Text>}
-                        description={<Text type="supporting">{value}</Text>}
-                        endContent={
-                          certs[label] && (
-                            <HStack data-print="hide">
-                              <Button label={certs[label].button} variant="primary" size="sm" onClick={() => setCert(certs[label])} />
-                            </HStack>
-                          )
-                        }
-                      />
-                    ))}
-                  </List>
+                  {awardGroups.map(({title, items}) => (
+                    <VStack key={title} gap={2}>
+                      <Heading level={3}>{title}</Heading>
+                      <List hasDividers edge="flush">
+                        {items.map(([label, value]) => (
+                          <ListItem
+                            key={label}
+                            label={<Text weight="bold">{label}</Text>}
+                            description={<Text type="supporting">{value}</Text>}
+                            endContent={
+                              certs[label] && (
+                                <HStack data-print="hide">
+                                  <Button label={certs[label].button} variant="primary" size="sm" onClick={() => setCert(certs[label])} />
+                                </HStack>
+                              )
+                            }
+                          />
+                        ))}
+                      </List>
+                    </VStack>
+                  ))}
                 </VStack>
               </Section>
               <InfoSection title="학력·자격" items={credentials} isNarrow={isNarrow} />
