@@ -12,8 +12,6 @@ const character: CSSProperties = {
   width: '100%',
   height: 'auto',
   imageRendering: 'pixelated',
-  backgroundColor: 'color-mix(in srgb, var(--color-accent) 9%, var(--color-background-surface))',
-  borderRadius: 'var(--radius-lg, 12px)',
 };
 
 const thumbnail: CSSProperties = {
