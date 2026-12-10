@@ -14,6 +14,7 @@ import {MetadataList, MetadataListItem} from '@astryxdesign/core/MetadataList';
 import {Collapsible} from '@astryxdesign/core/Collapsible';
 import {Divider} from '@astryxdesign/core/Divider';
 import {projects, type Project} from '../data/projects';
+import {actionText} from '../text';
 
 // 도면은 흰 바탕 그림이라 다크 모드에서도 흰 판 위에 올린다.
 const cover: CSSProperties = {width: '100%', height: '100%', objectFit: 'contain', backgroundColor: 'var(--color-on-dark)'};
@@ -121,9 +122,9 @@ function ProjectArticle({project, onZoom, onSlides}: {project: Project; onZoom: 
           <Button label="아키텍처 확대" variant="secondary" onClick={onZoom} />
         </HStack>
         <HStack gap={3} wrap="wrap" vAlign="center">
-          {project.pdf && <Link href={project.pdf} download>PDF 받기 ({project.size})</Link>}
-          {project.pptx && <Link href={project.pptx} download>PPTX 받기</Link>}
-          {project.service && <Link href={project.service.href}>{project.service.label}</Link>}
+          {project.pdf && <Link href={project.pdf} download style={actionText}>PDF 받기 ({project.size})</Link>}
+          {project.pptx && <Link href={project.pptx} download style={actionText}>PPTX 받기</Link>}
+          {project.service && <Link href={project.service.href} style={actionText}>{project.service.label}</Link>}
         </HStack>
       </VStack>
       <Grid columns={{minWidth: 320, max: 2}} gap={6}>
@@ -160,7 +161,7 @@ export default function Portfolio() {
           <LayoutContent padding={6} isScrollable={false}>
             <VStack gap={8}>
               <VStack gap={2} paddingBlock={4}>
-                <Heading level={1} type="display-2">프로젝트</Heading>
+                <Heading level={1} type="display-2">Projects</Heading>
                 <Text as="p" color="secondary">KT Cloud Infra 과정의 팀 프로젝트와 직접 운영한 웹게임을 모았습니다.</Text>
               </VStack>
               <VStack gap={8}>

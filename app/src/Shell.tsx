@@ -9,10 +9,10 @@ import {CheckIcon, ComputerDesktopIcon, HomeIcon, MoonIcon, SunIcon} from '@hero
 export type Mode = 'system' | 'light' | 'dark';
 
 const menu = [
-  {id: 'profile', label: '경력', href: '/profile/'},
-  {id: 'portfolio', label: '프로젝트', href: '/portfolio/'},
-  {id: 'game', label: '웹게임', href: '/game/'},
-  {id: 'contact', label: '연락처', href: '/contact/'},
+  {id: 'profile', label: 'Profile', href: '/profile/'},
+  {id: 'portfolio', label: 'Projects', href: '/portfolio/'},
+  {id: 'game', label: 'Game', href: '/game/'},
+  {id: 'contact', label: 'Contact', href: '/contact/'},
 ];
 const modes = [
   {id: 'system', label: 'System', icon: ComputerDesktopIcon},
@@ -31,7 +31,7 @@ export default function Shell({current, mode, onModeChange, children}: Props) {
       topNav={
         <TopNav
           label="주 메뉴"
-          heading={<Button label="홈" href="/" variant="ghost" isIconOnly icon={<Icon icon={HomeIcon} size="sm" />} />}
+          heading={<Button label="Home" href="/" variant="ghost" isIconOnly icon={<Icon icon={HomeIcon} size="sm" />} />}
           centerContent={menu.map(item => (
             <TopNavItem key={item.id} label={item.label} href={item.href} isSelected={item.id === current} />
           ))}

@@ -23,5 +23,8 @@ export const onebitTheme = defineTheme({
     '--color-icon-accent': ['#2F6B3E', '#7DC895'],
   },
   // 한글은 단어 중간에서 줄이 바뀌지 않게 어절 단위로 끊는다.
-  components: {heading: {base: {letterSpacing: '-0.02em', wordBreak: 'keep-all'}}, text: {base: {wordBreak: 'keep-all'}}},
+  components: {
+    // 버튼 글자는 본문보다 한 단계 작게(16→15px).
+    button: {base: {fontSize: '0.9375rem'}},
+    heading: {base: {letterSpacing: '-0.02em', wordBreak: 'keep-all'}}, text: {base: {wordBreak: 'keep-all'}}},
 });

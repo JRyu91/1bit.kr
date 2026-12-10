@@ -6,6 +6,7 @@ import {Button} from '@astryxdesign/core/Button';
 import {Link} from '@astryxdesign/core/Link';
 import {Divider} from '@astryxdesign/core/Divider';
 import {projects} from '../data/projects';
+import {actionText, keepDots} from '../text';
 
 const character: CSSProperties = {
   display: 'block',
@@ -60,20 +61,23 @@ export default function Home() {
                 </picture>
               </VStack>
             </HStack>
-            <VStack maxWidth="56ch">
+            <VStack maxWidth="56ch" gap={2}>
               <Text as="p" type="large" weight="normal" textWrap="pretty">
-                광통신 장비를 9년간 검증하고 현장 장애에 대응했습니다. AWS·GCP에서는 서비스를 배포하고 복구 절차를 자동화했습니다.
+                광통신 장비 검증과 현장 장애 대응을 9년간 맡았습니다.
+              </Text>
+              <Text as="p" type="large" weight="normal" textWrap="pretty">
+                {keepDots('KT Cloud Infra 과정에서 AWS·GCP·KT Cloud 인프라를 설계하고 구축했습니다. 최종 프로젝트와 해커톤에서 팀장을 맡아 두 번 모두 1위를 했습니다.')}
               </Text>
             </VStack>
             <HStack gap={4} vAlign="center" wrap="wrap">
               <Button label="경력 보기" variant="secondary" href="/profile/" />
-              <Link href="/contact/">연락처</Link>
+              <Link href="/contact/" style={actionText}>연락처</Link>
             </HStack>
           </VStack>
           <VStack gap={3}>
             <HStack hAlign="between" vAlign="center" wrap="wrap" gap={2}>
               <Heading level={2}>대표 프로젝트</Heading>
-              <Link href="/portfolio/">전체 프로젝트</Link>
+              <Link href="/portfolio/" style={actionText}>전체 프로젝트</Link>
             </HStack>
             {featured.map(({project, title, context, work}) => (
               <VStack key={project.id} gap={3}>
@@ -96,9 +100,6 @@ export default function Home() {
             ))}
             <Divider />
           </VStack>
-          <Text as="p" type="supporting" color="secondary">
-            KT Cloud Infra 과정 우수 수료생 · 정보처리기사
-          </Text>
         </VStack>
       </LayoutContent>
     } />

@@ -350,6 +350,9 @@ export const onebitTheme = {
       "variant:destructive": {
         "backgroundColor": "var(--color-error-muted)",
         "color": "var(--color-on-error-muted)"
+      },
+      "base": {
+        "fontSize": "0.9375rem"
       }
     },
     "badge": {

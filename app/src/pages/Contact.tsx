@@ -27,7 +27,7 @@ export default function Contact() {
         <LayoutContent padding={6}>
           <VStack gap={6}>
             <VStack gap={2}>
-              <Heading level={1}>연락처</Heading>
+              <Heading level={1}>Contact</Heading>
             </VStack>
             <List hasDividers edge="flush">
               {links.map(link => (
