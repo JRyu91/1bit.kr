@@ -80,6 +80,8 @@ export const credentials = rows([
 
 // 과정 프로젝트의 짧은 이름. 위 '사용 기술'의 근거 표기(1·2차, 개인, 최종 등)와 같은 말을 쓴다.
 export const shortName: Record<string, string> = {bluebell: '1차', endive: '2차', hackathon: '해커톤', personal: '개인', final: '최종'};
+// 목록 첫머리 호칭(1차 프로젝트·해커톤 …). Home·Projects 목록이 같은 말을 쓴다.
+export const courseLabel = (id: string) => (id === 'hackathon' ? '해커톤' : `${shortName[id]} 프로젝트`);
 
 // 홈·Profile 공통 직함과 소개문(v1에서 형이 정한 문안 그대로). 'KT Cloud'·'두 번'이 줄 끝에서 갈리지 않게 붙임 공백(U+00A0).
 export const roles = ['Cloud Infra Engineer', 'System Engineer'];

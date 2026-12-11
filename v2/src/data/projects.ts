@@ -5,6 +5,8 @@ export type Project = {
   id: string;
   category: 'personal' | 'team';
   tag: string;
+  // 목록에서 과정 호칭 옆에 붙이는 짧은 성과(1위·우수 사례). achievements 원문에서 줄인 말.
+  badge?: string;
   title: string;
   period: string;
   team: string;
@@ -35,6 +37,7 @@ const raw: Project[] = [
     id: 'final',
     category: 'team',
     tag: 'Final Project',
+    badge: '1위',
     title: '식품·제조업 SaaS를 위한 멀티클라우드 SI 인프라',
     period: '2026.09.07~12.03',
     team: '6인',
@@ -81,6 +84,7 @@ const raw: Project[] = [
     id: 'personal',
     category: 'personal',
     tag: 'Personal Project',
+    badge: '우수 사례',
     title: '웹게임 채널 자동 확장을 위한 GKE 운영 인프라',
     period: '2026.08.24~09.06',
     team: '1인',
@@ -116,6 +120,7 @@ const raw: Project[] = [
     id: 'hackathon',
     category: 'team',
     tag: 'Hackathon',
+    badge: '1위',
     title: 'AI 제조 품질관리 SaaS를 위한 GKE 인프라',
     period: '2026.08.19~08.21',
     team: '7인',

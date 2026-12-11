@@ -1,8 +1,8 @@
 name: Deploy Pages
 
-# app/(Vite + React + Astryx)를 빌드해 GitHub Pages 로 배포한다.
+# 사이트 본체는 v2/(v2.0, 2026-12-11 루트 승격). app/(v1.0)도 빌드해서 바닥에 깔고 v2를 덮어쓴다:
+# 발표자료·도면·사진(app/public)과 Game 가입 페이지(/quiz/)는 아직 app 쪽에 있기 때문이다.
 # /game/ 진입 페이지와 CNAME 은 저장소 루트의 것을 그대로 얹는다.
-# v2/(v2.0 미리보기)는 /v20/ 아래에 같이 배포한다. 발표자료·도면 등 공용 자원은 루트 것을 쓴다.
 on:
   push:
     branches: [main]
@@ -42,7 +42,7 @@ jobs:
         run: |
           npm ci
           npm run build
-      - name: Build v2 preview
+      - name: Build v2
         working-directory: v2
         run: |
           npm ci
@@ -51,7 +51,8 @@ jobs:
         run: |
           cp -r game app/dist/game
           cp CNAME app/dist/CNAME
-          cp -r v2/dist app/dist/v20
+          # v2 페이지(index·profile·portfolio·contact)가 같은 경로의 v1 HTML을 덮는다
+          cp -r v2/dist/. app/dist/
           # 저장소에만 보관하고 공개하지 않던 파일
           rm -f app/dist/projects/legacy-pages.zip
           rm -f app/dist/assets/flex.* app/dist/assets/wave.* app/dist/assets/thumbsup.*
@@ -59,8 +60,10 @@ jobs:
           test -f app/dist/quiz/questions.json
           test -f app/dist/profile/portrait.jpeg
           test -f app/dist/game/index.html
-          test -f app/dist/v20/index.html
-          test -f app/dist/v20/profile/index.html
+          test -f app/dist/og.png
+          test -f app/dist/img/portrait-294.webp
+          grep -q 'Noto+Sans+KR' app/dist/index.html
+          test -f app/dist/quiz/signup/index.html
       - uses: actions/upload-pages-artifact@v3
         with:
           path: app/dist

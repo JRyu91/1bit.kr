@@ -11,7 +11,7 @@ import {List, ListItem} from '@astryxdesign/core/List';
 import {MetadataList, MetadataListItem} from '@astryxdesign/core/MetadataList';
 import {InfoTip} from '@astryxdesign/core/InfoTip';
 import {projects} from '../data/projects';
-import {career, credentials, EMAIL, intro as introText, results, roles, shortName, skillLine, skills} from '../data/profile';
+import {career, courseLabel, credentials, EMAIL, intro as introText, results, roles, shortName, skillLine, skills} from '../data/profile';
 import {img, page} from '../paths';
 import {actionText, keepDots} from '../text';
 import {SiteFooter} from '../SiteFooter';
@@ -36,14 +36,13 @@ const byId = (id: string) => projects.find(project => project.id === id)!;
 const final = byId('final');
 const personal = byId('personal');
 
-// 홈에서는 결과를 먼저 보여 주고, 무엇을 했는지는 한 줄만. 팀 수치와 내 담당(role)을 같이 둬서 소유가 섞이지 않게 한다.
-// 수치마다 측정 조건은 InfoTip으로 단다. 문구는 프로젝트 원문(results·role·troubleshooting)을 그대로 쓴다.
+// 대표 프로젝트 두 개는 같은 틀로 쓴다: 구분·성과·인원 → 제목 → 구조 한 줄(~하는 구조입니다) → 내 담당 → 결과 수치 3개.
+// 팀 수치와 내 담당(role)을 같이 둬서 소유가 섞이지 않게 하고, 수치마다 근거(발표자료 쪽)를 InfoTip으로 단다.
 const featured = [
   {
     project: final,
-    title: '멀티클라우드 SI 인프라',
-    context: '팀 프로젝트 1위 · 6인 팀',
-    work: 'AWS 도쿄 EKS와 KT Cloud DB를 IPsec VPN으로 잇고, 장애 시 서울로 전환합니다.',
+    context: '최종 프로젝트 1위 · 6인 팀',
+    work: 'AWS 도쿄 EKS와 KT Cloud DB를 IPsec VPN으로 잇고, 도쿄 장애 시 서울로 전환하는 구조입니다.',
     caption: '팀 검증 결과',
     stats: [
       {value: '2분 17초', label: '리전 전환', note: `${final.results![0]} · 발표자료 11쪽`},
@@ -53,11 +52,14 @@ const featured = [
   },
   {
     project: personal,
-    title: '웹게임 운영 인프라',
-    context: '개인 프로젝트 우수 사례 · 1인 · 운영 중',
-    work: '직접 만든 웹게임을 GKE에서 운영합니다.',
-    caption: '운영 중 해결한 문제',
-    issues: personal.troubleshooting!.map(item => item.title),
+    context: '개인 프로젝트 우수 사례 · 1인',
+    work: '홈 채널은 On-Demand, 확장 채널은 Spot 노드에 두고, 접속 인원에 따라 채널 수를 자동 조절하는 구조입니다.',
+    caption: '구현 결과',
+    stats: [
+      {value: '1~4개', label: '확장 채널 자동 조절', note: 'KEDA가 15초마다 전체 접속 인원을 보고 확장 채널 수를 1~4개 사이에서 조절 · 발표자료 9쪽'},
+      {value: 'push 1회', label: '빌드~GKE 배포', note: '게임 코드·k8s 매니페스트·워크플로가 바뀌면 GitHub Actions가 빌드부터 GKE 배포까지 자동 수행 · 발표자료 5쪽'},
+      {value: '운영 중', label: '1bit.kr/game', note: '교육과정 개인 프로젝트 우수 사례 선정·발표, 지금도 서비스 중'},
+    ],
   },
 ];
 const others = ['hackathon', 'endive', 'bluebell'].map(byId);
@@ -91,7 +93,7 @@ export default function Home() {
   return (
     <Layout
       height="auto"
-      contentWidth={960}
+      contentWidth={1100}
       footer={<SiteFooter />}
       content={
         <LayoutContent padding={6} isScrollable={false}>
@@ -143,7 +145,7 @@ export default function Home() {
                     </VStack>
                     <VStack gap={1}>
                       <Text type="supporting" color="secondary">BMT 기술 검증 담당</Text>
-                      <MetadataList label={{position: 'start', width: 48}}>
+                      <MetadataList label={{position: 'start', width: 56}}>
                         {results.map(([year, text]) => (
                           <MetadataListItem key={year} label={year}>
                             <Text>{text}</Text>
@@ -162,7 +164,7 @@ export default function Home() {
                     </VStack>
                     <VStack gap={1}>
                       <Text type="supporting" color="secondary">과정 프로젝트 5개 · 진행 순</Text>
-                      <MetadataList label={{position: 'start', width: 72}}>
+                      <MetadataList label={{position: 'start', width: 56}}>
                         {course.map(project => (
                           <MetadataListItem key={project.id} label={shortName[project.id]}>
                             <Link href={`${page('portfolio')}#${project.id}`}>{project.title}</Link>
@@ -187,7 +189,7 @@ export default function Home() {
                 <Heading level={2}>대표 프로젝트</Heading>
                 <Link href={page('portfolio')} style={actionText}>Projects</Link>
               </HStack>
-              {featured.map(({project, title, context, work, caption, stats, issues}) => (
+              {featured.map(({project, context, work, caption, stats}) => (
                 <VStack key={project.id} gap={3}>
                   <Divider />
                   <HStack gap={narrow ? 3 : 6} vAlign="start">
@@ -195,34 +197,27 @@ export default function Home() {
                       <VStack gap={1}>
                         <Text type="supporting" color="accent">{keepDots(context)}</Text>
                         <Heading level={3}>
-                          <Link href={`${page('portfolio')}#${project.id}`} type="inherit">{title}</Link>
+                          <Link href={`${page('portfolio')}#${project.id}`} type="inherit">{project.title}</Link>
                         </Heading>
-                        <Text as="p" type="supporting" textWrap="pretty">{keepDots(work)}</Text>
+                        <Text as="p" textWrap="pretty">{keepDots(work)}</Text>
                         <Text type="supporting">
                           <Text type="supporting" weight="bold">내 담당</Text> {keepDots(project.role)}
                         </Text>
                       </VStack>
-                      <Text type="supporting" weight="bold">{caption}</Text>
-                      {issues && (
-                        <List listStyle="disc" density="compact">
-                          {issues.map(issue => (
-                            <ListItem key={issue} label={<Text type="supporting">{issue}</Text>} />
-                          ))}
-                        </List>
-                      )}
-                      {stats && (
-                        <HStack gap={narrow ? 3 : 8} wrap="wrap" paddingBlock={2}>
+                      <VStack gap={1} paddingBlock={2}>
+                        <Text type="supporting" weight="bold">{caption}</Text>
+                        <HStack gap={narrow ? 3 : 8} wrap="wrap">
                           {stats.map(stat => (
                             <VStack key={stat.label} gap={0}>
                               <HStack gap={1} vAlign="center">
-                                <Text type="supporting" color="secondary">{stat.label}</Text>
-                                <InfoTip size="xsm" label={`${stat.label} 측정 조건`} content={stat.note} />
+                                <Text type="supporting" color="secondary">{keepDots(stat.label)}</Text>
+                                <InfoTip size="xsm" label={`${stat.label} 근거`} content={keepDots(stat.note)} />
                               </HStack>
                               <Text type="large" weight="semibold" hasTabularNumbers>{stat.value}</Text>
                             </VStack>
                           ))}
                         </HStack>
-                      )}
+                      </VStack>
                     </StackItem>
                     <VStack width={narrow ? 88 : 160} style={{flexShrink: 0}}>
                       <img style={thumbnail} src={thumbs[project.id] ?? project.image} alt="" loading="lazy" />
@@ -237,7 +232,7 @@ export default function Home() {
                     key={project.id}
                     href={`${page('portfolio')}#${project.id}`}
                     label={<Text weight="bold">{project.title}</Text>}
-                    description={<Text type="supporting">{keepDots(`${project.period} · ${project.team} · ${project.role}`)}</Text>}
+                    description={<Text type="supporting">{keepDots(`${courseLabel(project.id)}${project.badge ? ` ${project.badge}` : ''} · ${project.period} · ${project.team} · ${project.role}`)}</Text>}
                   />
                 ))}
               </List>

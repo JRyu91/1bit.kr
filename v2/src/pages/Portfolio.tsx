@@ -16,7 +16,7 @@ import {Divider} from '@astryxdesign/core/Divider';
 import {Icon} from '@astryxdesign/core/Icon';
 import {ArrowDownIcon} from '@heroicons/react/24/outline';
 import {projects, type Project} from '../data/projects';
-import {shortName} from '../data/profile';
+import {courseLabel} from '../data/profile';
 import {actionText, keepDots} from '../text';
 import {SiteFooter} from '../SiteFooter';
 import {img} from '../paths';
@@ -38,8 +38,6 @@ const videoSize: Record<string, string> = {
 };
 const anchor: CSSProperties = {scrollMarginTop: 'calc(var(--_app-shell-header-height, 0px) + var(--spacing-4))'};
 
-// 과정 안 호칭(1차·2차·해커톤·개인·최종). Profile 기술 근거 표기와 같은 말을 써서 서로 찾아볼 수 있게 한다.
-const courseLabel = (project: Project) => (project.id === 'hackathon' ? '해커톤' : `${shortName[project.id]} 프로젝트`);
 
 // 팀 검증 결과마다 근거가 실린 발표자료 쪽(results 순서). 수치를 본 사람이 원문을 바로 열어 볼 수 있게 한다.
 const resultSlides: Record<string, number[]> = {final: [11, 11, 11, 19, 19]};
@@ -107,6 +105,17 @@ function Details({project}: {project: Project}) {
           </List>
         </VStack>
       )}
+      {/* 팀 검증 수치가 없는 프로젝트도 같은 자리에 결과를 둔다(원문 achievements 그대로). 프로젝트마다 개요 → 담당 → 결과 순서가 같게. */}
+      {!project.results && project.achievements && (
+        <VStack gap={1}>
+          <Heading level={3}>결과</Heading>
+          <List listStyle="disc" density="compact">
+            {project.achievements.map(text => (
+              <ListItem key={text} label={<Text>{text}</Text>} />
+            ))}
+          </List>
+        </VStack>
+      )}
       {project.troubleshooting && (
         <VStack gap={1}>
           <Heading level={3}>트러블슈팅</Heading>
@@ -151,7 +160,7 @@ function ProjectArticle({project, onZoom, onSlides}: {project: Project; onZoom: 
   // 안드로이드 Chrome은 iframe 안 PDF를 못 띄우고 iOS는 첫 장만 보여서, 터치·좁은 화면에서는 새 탭으로 연다.
   const opensInTab = useMediaQuery('(pointer: coarse), (max-width: 768px)');
   const details = <Details project={project} />;
-  const label = courseLabel(project);
+  const label = courseLabel(project.id);
   const achievements = project.achievements ?? [];
   // 성과 문구에 호칭이 이미 들어 있으면(최종 프로젝트 1위 등) 다시 붙이지 않는다.
   const eyebrow = achievements.some(text => text.includes(label)) ? achievements : [label, ...achievements];
@@ -162,7 +171,9 @@ function ProjectArticle({project, onZoom, onSlides}: {project: Project; onZoom: 
           {eyebrow.join(' · ')}
         </Text>
         <Heading level={2}>{project.title}</Heading>
-        <Text as="p" color="secondary">{project.role}</Text>
+        <Text as="p" color="secondary">
+          <Text weight="bold" color="secondary">내 담당</Text> {project.role}
+        </Text>
       </VStack>
       <VStack gap={2}>
         <HStack gap={3} wrap="wrap" vAlign="center">
@@ -225,7 +236,7 @@ export default function Portfolio() {
                     key={project.id}
                     href={`#${project.id}`}
                     label={<Text weight="bold">{project.title}</Text>}
-                    description={<Text type="supporting">{keepDots(`${courseLabel(project)} · ${project.period} · ${project.team} · 기여도 ${project.contribution} · ${project.role}`)}</Text>}
+                    description={<Text type="supporting">{keepDots(`${courseLabel(project.id)}${project.badge ? ` ${project.badge}` : ''} · ${project.period} · ${project.team} · 기여도 ${project.contribution} · ${project.role}`)}</Text>}
                     endContent={<Icon icon={ArrowDownIcon} size="sm" color="secondary" />}
                   />
                 ))}

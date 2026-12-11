@@ -135,7 +135,7 @@ export default function Profile() {
                         label={
                           // 짧은 이름은 제목 위 한 줄로 둔다. 같은 줄에 두면 폭에 따라 줄이 갈려 항목마다 모양이 달라진다.
                           <VStack gap={0.5}>
-                            <Text type="supporting" weight="bold">{shortName[project.id]}</Text>
+                            <Text type="supporting" weight="bold">{project.badge ? `${shortName[project.id]} · ${project.badge}` : shortName[project.id]}</Text>
                             <HStack gap={2} vAlign="center" wrap="wrap">
                               <Text weight="bold">{project.title}</Text>
                               <Text type="supporting">{project.period}</Text>
