@@ -19,6 +19,7 @@ import {projects, type Project} from '../data/projects';
 import {shortName} from '../data/profile';
 import {actionText, keepDots} from '../text';
 import {SiteFooter} from '../SiteFooter';
+import {img} from '../paths';
 
 // 도면은 흰 바탕 그림이라 다크 모드에서도 흰 판 위에 올린다.
 const cover: CSSProperties = {width: '100%', height: '100%', objectFit: 'contain', backgroundColor: 'var(--color-on-dark)'};
@@ -185,7 +186,7 @@ function ProjectArticle({project, onZoom, onSlides}: {project: Project; onZoom: 
           <ClickableCard label={`${project.title} 아키텍처 확대`} padding={0} onClick={onZoom}>
             <AspectRatio ratio={3 / 2}>
               {/* 첫 프로젝트 도면은 데스크톱 첫 화면의 가장 큰 요소(LCP)라 바로 받는다. */}
-              <img style={cover} src={project.image} alt={project.alt} {...(project.id === projects[0].id ? {fetchPriority: 'high' as const} : {loading: 'lazy' as const})} />
+              <img style={cover} src={project.image} srcSet={`${img(`${project.id}-architecture-720.webp`)} 720w, ${project.image} 1440w`} sizes="(min-width: 720px) 520px, 100vw" alt={project.alt} {...(project.id === projects[0].id ? {fetchPriority: 'high' as const} : {loading: 'lazy' as const})} />
             </AspectRatio>
           </ClickableCard>
         </VStack>

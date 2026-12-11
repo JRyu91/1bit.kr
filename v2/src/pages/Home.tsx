@@ -11,7 +11,7 @@ import {List, ListItem} from '@astryxdesign/core/List';
 import {MetadataList, MetadataListItem} from '@astryxdesign/core/MetadataList';
 import {InfoTip} from '@astryxdesign/core/InfoTip';
 import {projects} from '../data/projects';
-import {career, credentials, EMAIL, results, shortName, skillLine, skills} from '../data/profile';
+import {career, credentials, EMAIL, intro as introText, results, roles, shortName, skillLine, skills} from '../data/profile';
 import {img, page} from '../paths';
 import {actionText, keepDots} from '../text';
 import {SiteFooter} from '../SiteFooter';
@@ -80,12 +80,11 @@ export default function Home() {
 
   const intro = (
     <VStack maxWidth="56ch" gap={2}>
-      <Text as="p" type="large" weight="normal" textWrap="pretty">
-        광통신 장비 검증과 현장 장애 대응을 9년간 맡았습니다.
-      </Text>
-      <Text as="p" type="large" weight="normal" textWrap="pretty">
-        {keepDots('KT Cloud Infra 과정에서 AWS·GCP·KT Cloud 인프라를 설계하고 구축했습니다. 최종 프로젝트와 해커톤에서 팀장을 맡아 두 번 모두 1위를 했습니다.')}
-      </Text>
+      {introText.map(line => (
+        <Text key={line} as="p" type="large" weight="normal" textWrap="pretty">
+          {line}
+        </Text>
+      ))}
     </VStack>
   );
 
@@ -103,10 +102,16 @@ export default function Home() {
                   <VStack ref={textRef} gap={4}>
                     <VStack gap={2}>
                       <Heading level={1} type="display-2">유준형</Heading>
-                      <Text weight="bold" color="accent">
-                        {/* 좁은 화면에서는 직함 단위로만 줄이 바뀌게 */}
-                        <Text textWrap="nowrap" color="accent" weight="bold">Cloud Infra Engineer</Text> | <Text textWrap="nowrap" color="accent" weight="bold">System Engineer</Text>
-                      </Text>
+                      {/* 좁은 화면에서는 '|'가 줄 끝에 매달리지 않게 직함을 두 줄로 쌓는다. */}
+                      {narrow ? (
+                        <VStack gap={0}>
+                          {roles.map(role => (
+                            <Text key={role} weight="bold" color="accent">{role}</Text>
+                          ))}
+                        </VStack>
+                      ) : (
+                        <Text weight="bold" color="accent">{roles.join(' | ')}</Text>
+                      )}
                     </VStack>
                     {!narrow && intro}
                   </VStack>
@@ -220,7 +225,7 @@ export default function Home() {
                       )}
                     </StackItem>
                     <VStack width={narrow ? 88 : 160} style={{flexShrink: 0}}>
-                      <img style={thumbnail} src={thumbs[project.id] ?? project.image} alt={project.alt} loading="lazy" />
+                      <img style={thumbnail} src={thumbs[project.id] ?? project.image} alt="" loading="lazy" />
                     </VStack>
                   </HStack>
                 </VStack>

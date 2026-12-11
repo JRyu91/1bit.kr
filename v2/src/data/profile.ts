@@ -64,10 +64,10 @@ export const awardGroups = [
 ];
 
 // 증서가 있는 항목만 버튼을 단다. 팝업은 이미지(안드로이드 Chrome은 iframe PDF를 못 띄움), 원본 PDF는 캡션 링크로.
-export type Cert = {button: string; image: string; pdf: string};
+export type Cert = {button: string; alt: string; image: string; pdf: string};
 export const certs: Record<string, Cert> = {
-  [prizes[0][0]]: {button: '상장', image: '/profile/certs/final-award.webp', pdf: '/profile/certs/final-award.pdf'},
-  [training[0][0]]: {button: '우수 훈련생 수료증', image: '/profile/certs/excellence.webp', pdf: '/profile/certs/excellence.pdf'},
+  [prizes[0][0]]: {button: '상장', alt: 'KT Cloud Infra 과정 실무 통합 프로젝트 최우수팀 상장', image: '/profile/certs/final-award.webp', pdf: '/profile/certs/final-award.pdf'},
+  [training[0][0]]: {button: '우수 훈련생 수료증', alt: 'KT Cloud Infra 과정 우수 훈련생 수료증', image: '/profile/certs/excellence.webp', pdf: '/profile/certs/excellence.pdf'},
 };
 
 // 라벨 칸은 좁아서 시험 코드만 두고 정식 명칭은 값 쪽에 쓴다(검색 키워드는 둘 다 남는다).
@@ -80,3 +80,10 @@ export const credentials = rows([
 
 // 과정 프로젝트의 짧은 이름. 위 '사용 기술'의 근거 표기(1·2차, 개인, 최종 등)와 같은 말을 쓴다.
 export const shortName: Record<string, string> = {bluebell: '1차', endive: '2차', hackathon: '해커톤', personal: '개인', final: '최종'};
+
+// 홈·Profile 공통 직함과 소개문(v1에서 형이 정한 문안 그대로). 'KT Cloud'·'두 번'이 줄 끝에서 갈리지 않게 붙임 공백(U+00A0).
+export const roles = ['Cloud Infra Engineer', 'System Engineer'];
+export const intro = [
+  '광통신 장비 검증과 현장 장애 대응을 9년간 맡았습니다.',
+  keepDots('KT\u00A0Cloud Infra 과정에서 AWS·GCP·KT\u00A0Cloud 인프라를 설계하고 구축했습니다. 최종 프로젝트와 해커톤에서 팀장을 맡아 두\u00A0번 모두 1위를 했습니다.'),
+];

@@ -6,7 +6,7 @@ export const onebitTheme = defineTheme({
   name: 'onebit',
   extends: neutralTheme,
   typography: {
-    scale: {base: 16, ratio: 1.2},
+    scale: {base: 16, ratio: 1.15},
     body: {
       family: 'Noto Sans KR',
       fallbacks: 'system-ui, sans-serif',

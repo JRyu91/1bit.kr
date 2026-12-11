@@ -29,7 +29,7 @@ export default function Contact() {
         <LayoutContent padding={6}>
           <VStack gap={6}>
             <VStack gap={2}>
-              <Heading level={1}>Contact</Heading>
+              <Heading level={1} type="display-2">Contact</Heading>
               <Text as="p" color="secondary">채용 관련 연락은 이메일로 받습니다.</Text>
             </VStack>
             <List hasDividers edge="flush">

@@ -12,7 +12,7 @@ import {Lightbox} from '@astryxdesign/core/Lightbox';
 import {Link} from '@astryxdesign/core/Link';
 import {ArrowUpRightIcon, PrinterIcon} from '@heroicons/react/24/outline';
 import {projects} from '../data/projects';
-import {awardGroups, career, certs, credentials, results, shortName, skillLine, skills, work, type Cert} from '../data/profile';
+import {awardGroups, career, certs, credentials, intro, results, roles, shortName, skillLine, skills, work, type Cert} from '../data/profile';
 import {img, page} from '../paths';
 import {keepDots} from '../text';
 import {SiteFooter} from '../SiteFooter';
@@ -38,8 +38,8 @@ function PageHeader() {
           <img style={portrait} src={img('portrait-294.webp')} width={96} height={123} alt="유준형 증명사진" />
           <StackItem size="fill">
             <VStack gap={1}>
-              <Heading level={1}>유준형</Heading>
-              <Text type="body">Cloud Infra Engineer | System Engineer</Text>
+              <Heading level={1} type="display-2">유준형</Heading>
+              {isNarrow ? roles.map(role => <Text key={role} type="body">{role}</Text>) : <Text type="body">{roles.join(' | ')}</Text>}
               <Text type="supporting">{keepDots(`통신 장비 검증·기술지원 ${career.length}`)}</Text>
               {isNarrow && actions}
             </VStack>
@@ -47,12 +47,11 @@ function PageHeader() {
           {!isNarrow && actions}
         </HStack>
         <VStack gap={1}>
-          <Text as="p" color="secondary" textWrap="pretty">
-            광통신 장비 검증과 현장 장애 대응을 9년간 맡았습니다.
-          </Text>
-          <Text as="p" color="secondary" textWrap="pretty">
-            {keepDots('KT Cloud Infra 과정에서 AWS·GCP·KT Cloud 인프라를 설계하고 구축했습니다. 최종 프로젝트와 해커톤에서 팀장을 맡아 두 번 모두 1위를 했습니다.')}
-          </Text>
+          {intro.map(line => (
+            <Text key={line} as="p" color="secondary" textWrap="pretty">
+              {line}
+            </Text>
+          ))}
         </VStack>
       </VStack>
     </LayoutHeader>
@@ -187,7 +186,7 @@ export default function Profile() {
           isOpen
           onOpenChange={isOpen => !isOpen && setCert(null)}
           hasZoom
-          media={{src: cert.image, alt: cert.button, caption: <Link href={cert.pdf} target="_blank" rel="noopener">{cert.button} PDF 원본</Link>}}
+          media={{src: cert.image, alt: cert.alt, caption: <Link href={cert.pdf} target="_blank" rel="noopener">{cert.button} PDF 원본</Link>}}
         />
       )}
     </>
